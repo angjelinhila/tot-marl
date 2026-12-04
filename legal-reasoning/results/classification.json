@@ -1,0 +1,414 @@
+{
+  "p0_qwen": {
+    "verdict": {
+      "n": 581,
+      "abstained": 11,
+      "Yes": {
+        "precision": 0.757,
+        "recall": 0.96,
+        "f1": 0.847,
+        "support": 273
+      },
+      "No": {
+        "precision": 0.978,
+        "recall": 0.711,
+        "f1": 0.823,
+        "support": 308
+      },
+      "accuracy": 0.828,
+      "macro_f1": 0.835
+    },
+    "elements": {
+      "complete_diversity": {
+        "precision": 0.855,
+        "recall": 0.979,
+        "f1": 0.913,
+        "accuracy": 0.871,
+        "pos_support": 379,
+        "fp": 63,
+        "fn": 8
+      },
+      "amount_in_controversy": {
+        "precision": 0.812,
+        "recall": 1.0,
+        "f1": 0.896,
+        "accuracy": 0.845,
+        "pos_support": 368,
+        "fp": 85,
+        "fn": 0
+      },
+      "statement": {
+        "precision": 0.958,
+        "recall": 0.958,
+        "f1": 0.958,
+        "accuracy": 0.935,
+        "pos_support": 24,
+        "fp": 1,
+        "fn": 1
+      },
+      "out_of_court": {
+        "precision": 1.0,
+        "recall": 0.741,
+        "f1": 0.851,
+        "accuracy": 0.774,
+        "pos_support": 27,
+        "fp": 0,
+        "fn": 7
+      },
+      "for_truth": {
+        "precision": 0.762,
+        "recall": 0.64,
+        "f1": 0.696,
+        "accuracy": 0.548,
+        "pos_support": 25,
+        "fp": 5,
+        "fn": 9
+      }
+    },
+    "hearsay": {
+      "n": 31,
+      "abstained": 0,
+      "Yes": {
+        "precision": 0.571,
+        "recall": 0.857,
+        "f1": 0.686,
+        "support": 14
+      },
+      "No": {
+        "precision": 0.8,
+        "recall": 0.471,
+        "f1": 0.593,
+        "support": 17
+      },
+      "accuracy": 0.645,
+      "macro_f1": 0.639
+    },
+    "diversity": {
+      "n": 550,
+      "abstained": 11,
+      "Yes": {
+        "precision": 0.769,
+        "recall": 0.965,
+        "f1": 0.856,
+        "support": 259
+      },
+      "No": {
+        "precision": 0.986,
+        "recall": 0.725,
+        "f1": 0.836,
+        "support": 291
+      },
+      "accuracy": 0.838,
+      "macro_f1": 0.846
+    }
+  },
+  "p1_label_grpo": {
+    "verdict": {
+      "n": 581,
+      "abstained": 5,
+      "Yes": {
+        "precision": 0.841,
+        "recall": 0.985,
+        "f1": 0.907,
+        "support": 273
+      },
+      "No": {
+        "precision": 0.984,
+        "recall": 0.818,
+        "f1": 0.894,
+        "support": 308
+      },
+      "accuracy": 0.897,
+      "macro_f1": 0.9
+    },
+    "elements": {
+      "complete_diversity": {
+        "precision": 0.807,
+        "recall": 0.992,
+        "f1": 0.89,
+        "accuracy": 0.831,
+        "pos_support": 379,
+        "fp": 90,
+        "fn": 3
+      },
+      "amount_in_controversy": {
+        "precision": 0.818,
+        "recall": 1.0,
+        "f1": 0.9,
+        "accuracy": 0.851,
+        "pos_support": 368,
+        "fp": 82,
+        "fn": 0
+      },
+      "statement": {
+        "precision": 0.92,
+        "recall": 0.958,
+        "f1": 0.939,
+        "accuracy": 0.903,
+        "pos_support": 24,
+        "fp": 2,
+        "fn": 1
+      },
+      "out_of_court": {
+        "precision": 0.957,
+        "recall": 0.815,
+        "f1": 0.88,
+        "accuracy": 0.806,
+        "pos_support": 27,
+        "fp": 1,
+        "fn": 5
+      },
+      "for_truth": {
+        "precision": 0.75,
+        "recall": 0.6,
+        "f1": 0.667,
+        "accuracy": 0.516,
+        "pos_support": 25,
+        "fp": 5,
+        "fn": 10
+      }
+    },
+    "hearsay": {
+      "n": 31,
+      "abstained": 1,
+      "Yes": {
+        "precision": 0.55,
+        "recall": 0.786,
+        "f1": 0.647,
+        "support": 14
+      },
+      "No": {
+        "precision": 0.7,
+        "recall": 0.412,
+        "f1": 0.519,
+        "support": 17
+      },
+      "accuracy": 0.581,
+      "macro_f1": 0.583
+    },
+    "diversity": {
+      "n": 550,
+      "abstained": 4,
+      "Yes": {
+        "precision": 0.86,
+        "recall": 0.996,
+        "f1": 0.923,
+        "support": 259
+      },
+      "No": {
+        "precision": 0.996,
+        "recall": 0.842,
+        "f1": 0.912,
+        "support": 291
+      },
+      "accuracy": 0.915,
+      "macro_f1": 0.918
+    }
+  },
+  "p2_dpo": {
+    "verdict": {
+      "n": 581,
+      "abstained": 76,
+      "Yes": {
+        "precision": 0.95,
+        "recall": 0.835,
+        "f1": 0.889,
+        "support": 273
+      },
+      "No": {
+        "precision": 0.989,
+        "recall": 0.851,
+        "f1": 0.914,
+        "support": 308
+      },
+      "accuracy": 0.843,
+      "macro_f1": 0.902
+    },
+    "elements": {
+      "complete_diversity": {
+        "precision": 1.0,
+        "recall": 0.842,
+        "f1": 0.914,
+        "accuracy": 0.891,
+        "pos_support": 379,
+        "fp": 0,
+        "fn": 60
+      },
+      "amount_in_controversy": {
+        "precision": 0.913,
+        "recall": 0.995,
+        "f1": 0.952,
+        "accuracy": 0.931,
+        "pos_support": 368,
+        "fp": 35,
+        "fn": 2
+      },
+      "statement": {
+        "precision": 0.958,
+        "recall": 0.958,
+        "f1": 0.958,
+        "accuracy": 0.935,
+        "pos_support": 24,
+        "fp": 1,
+        "fn": 1
+      },
+      "out_of_court": {
+        "precision": 1.0,
+        "recall": 0.815,
+        "f1": 0.898,
+        "accuracy": 0.839,
+        "pos_support": 27,
+        "fp": 0,
+        "fn": 5
+      },
+      "for_truth": {
+        "precision": 0.789,
+        "recall": 0.6,
+        "f1": 0.682,
+        "accuracy": 0.516,
+        "pos_support": 25,
+        "fp": 4,
+        "fn": 10
+      }
+    },
+    "hearsay": {
+      "n": 31,
+      "abstained": 0,
+      "Yes": {
+        "precision": 0.611,
+        "recall": 0.786,
+        "f1": 0.688,
+        "support": 14
+      },
+      "No": {
+        "precision": 0.769,
+        "recall": 0.588,
+        "f1": 0.667,
+        "support": 17
+      },
+      "accuracy": 0.677,
+      "macro_f1": 0.677
+    },
+    "diversity": {
+      "n": 550,
+      "abstained": 76,
+      "Yes": {
+        "precision": 0.977,
+        "recall": 0.838,
+        "f1": 0.902,
+        "support": 259
+      },
+      "No": {
+        "precision": 1.0,
+        "recall": 0.866,
+        "f1": 0.928,
+        "support": 291
+      },
+      "accuracy": 0.853,
+      "macro_f1": 0.915
+    }
+  },
+  "p2a_sft": {
+    "verdict": {
+      "n": 581,
+      "abstained": 7,
+      "Yes": {
+        "precision": 0.934,
+        "recall": 0.989,
+        "f1": 0.961,
+        "support": 273
+      },
+      "No": {
+        "precision": 0.989,
+        "recall": 0.916,
+        "f1": 0.951,
+        "support": 308
+      },
+      "accuracy": 0.95,
+      "macro_f1": 0.956
+    },
+    "elements": {
+      "complete_diversity": {
+        "precision": 0.871,
+        "recall": 1.0,
+        "f1": 0.931,
+        "accuracy": 0.898,
+        "pos_support": 379,
+        "fp": 56,
+        "fn": 0
+      },
+      "amount_in_controversy": {
+        "precision": 0.836,
+        "recall": 1.0,
+        "f1": 0.911,
+        "accuracy": 0.869,
+        "pos_support": 368,
+        "fp": 72,
+        "fn": 0
+      },
+      "statement": {
+        "precision": 0.958,
+        "recall": 0.958,
+        "f1": 0.958,
+        "accuracy": 0.935,
+        "pos_support": 24,
+        "fp": 1,
+        "fn": 1
+      },
+      "out_of_court": {
+        "precision": 1.0,
+        "recall": 0.852,
+        "f1": 0.92,
+        "accuracy": 0.871,
+        "pos_support": 27,
+        "fp": 0,
+        "fn": 4
+      },
+      "for_truth": {
+        "precision": 0.7,
+        "recall": 0.56,
+        "f1": 0.622,
+        "accuracy": 0.452,
+        "pos_support": 25,
+        "fp": 6,
+        "fn": 11
+      }
+    },
+    "hearsay": {
+      "n": 31,
+      "abstained": 1,
+      "Yes": {
+        "precision": 0.579,
+        "recall": 0.786,
+        "f1": 0.667,
+        "support": 14
+      },
+      "No": {
+        "precision": 0.727,
+        "recall": 0.471,
+        "f1": 0.571,
+        "support": 17
+      },
+      "accuracy": 0.613,
+      "macro_f1": 0.619
+    },
+    "diversity": {
+      "n": 550,
+      "abstained": 6,
+      "Yes": {
+        "precision": 0.959,
+        "recall": 1.0,
+        "f1": 0.979,
+        "support": 259
+      },
+      "No": {
+        "precision": 1.0,
+        "recall": 0.942,
+        "f1": 0.97,
+        "support": 291
+      },
+      "accuracy": 0.969,
+      "macro_f1": 0.975
+    }
+  }
+}

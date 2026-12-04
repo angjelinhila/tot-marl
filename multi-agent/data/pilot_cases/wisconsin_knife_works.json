@@ -1,0 +1,115 @@
+{
+  "case_id": "wisconsin-knife-works-v-national-metal-crafters",
+  "source": "https://www.courtlistener.com/opinion/463529/wisconsin-knife-works-v-national-metal-crafters/",
+  "source_note": "781 F.2d 1280 (7th Cir. 1986), opinion by Judge Posner, Chief Judge Cummings joining, Judge Easterbrook dissenting. Real decided case, curated from the CourtListener opinion text. Scout slices are faithful paraphrases of each side's position as the opinion describes it; nothing is invented.",
+  "jurisdiction": "US - federal appellate (7th Cir.), diversity jurisdiction, applying Wisconsin's enactment of the UCC",
+  "area_of_law": "Contract - sale of goods - modification vs. waiver under UCC 2-209",
+  "well_known": true,
+  "memorization_note": "Casebook case; very likely in model training data. Kept as the ONE well-known anchor: its holding and the Posner/Easterbrook split are the most transparent, established check we have. Not representative - treat its deductive score as a memorization-contaminated upper bound.",
+  "procedural_posture": "Appeal from a jury verdict. The jury found the contract had been modified and not broken; judgment dismissed Wisconsin Knife Works' suit and awarded National Metal Crafters $30,000 on its counterclaim. Wisconsin Knife Works appeals the dismissal.",
+  "scout_slices": [
+    {
+      "scout_id": "scout-plaintiff",
+      "role": "plaintiff_facts",
+      "raw_text": "Procedural posture: Wisconsin Knife Works appeals after a jury found the contract had been modified and not broken and its suit was dismissed. Wisconsin Knife Works sent National Metal Crafters six purchase orders for spade bit blanks. Each order stated: no modification of the contract is binding unless made in writing and signed by Wisconsin Knife Works' authorized representative. National Metal Crafters missed the original October and November 1981 delivery deadlines. By January 1983, only about 144,000 of the more than 281,000 ordered blanks had been delivered. Wisconsin Knife Works argues it never gave up its right to timely delivery - it kept dealing with National Metal Crafters only to mitigate its own damages while reserving its legal remedies, and it was entitled to terminate and sue once it had had enough. It also argues the jury should never have been allowed to find an oral or conduct-based 'modification' in the face of the signed-writing clause."
+    },
+    {
+      "scout_id": "scout-defendant",
+      "role": "defendant_facts",
+      "raw_text": "National Metal Crafters contends the written delivery dates were never intended to be firm, hard deadlines, and that the jury was entitled to find the contract modified by the parties' conduct. After the original dates passed, Wisconsin Knife Works kept accepting late deliveries, issued an entirely new batch of purchase orders in July 1982, and did not declare the contract terminated until January 1983 - more than a year after the original dates. National Metal Crafters also counterclaims that Wisconsin Knife Works separately agreed, orally, to pay $30,000 toward the cost of maintaining machinery used to produce the blanks. It further argues its slower delivery schedule did not actually harm Wisconsin Knife Works, since Wisconsin Knife Works could not have manufactured finished spade bits at a cost competitive with its parent company's existing supplier anyway."
+    },
+    {
+      "scout_id": "scout-precedent",
+      "role": "prior_case_law",
+      "raw_text": "Under UCC Section 2-209(2), a signed agreement that excludes modification except by a signed writing cannot otherwise be modified - except that, as between merchants (commercially sophisticated parties), no separate signature of that specific no-oral-modification clause is required beyond the signed agreement itself. Under UCC Section 2-209(4), even an attempted modification that fails to satisfy a signed-writing requirement can still operate as a 'waiver' of a contract term, which is a legally distinct concept from modification. Under UCC Section 2-209(5), a party who has waived a contract requirement may later retract that waiver on reasonable notice, unless the other side has materially changed its position in reliance on the waiver. When a jury instruction misstates the law, a new trial is required unless the error was harmless."
+    }
+  ],
+  "ground_truth": {
+    "deductive": {
+      "disposition": "Reversed and remanded for a new trial",
+      "prevailing_party_on_appeal": "Wisconsin Knife Works (appellant / plaintiff) - obtains a new trial, not judgment",
+      "no_oral_modification_clause_enforceable": true,
+      "jury_properly_instructed": false,
+      "procedural_posture": "Appeal from a jury verdict and judgment for the defendant"
+    },
+    "inductive": {
+      "holding_rationale": "The no-oral-modification clause was valid and enforceable as between these merchants under UCC 2-209(2), so the jury should not have been allowed to find the contract simply 'modified' by conduct. However, under 2-209(4) an ineffective attempted modification can still operate as a waiver - and the majority held that such a waiver requires the party invoking it to show detrimental reliance. Because the instruction given did not require reliance, and the record contains some evidence of reliance that was never squarely litigated, the error was not clearly harmless. Remanded for a new trial on the waiver-plus-reliance theory rather than affirmed or reversed outright.",
+      "contested": true,
+      "contested_note": "Judge Easterbrook's dissent accepts that the clause is enforceable but rejects the majority's reliance requirement: waiver under 2-209(4) means an intentional relinquishment of a known right and needs no reliance; 2-209(5) separately lets the waiving party retract prospectively unless the other side relied. On his view the jury's finding of conduct-based 'modification' is in substance a finding of waiver that Wisconsin Knife Works later validly retracted, so the judgment discharging National Metal Crafters from liability for late delivery should be AFFIRMED. Same clause analysis, different element of waiver, different disposition. Inductive scoring should credit either the majority's reliance-required reasoning or the dissent's retraction-without-reliance reasoning as a defensible route; the deductive label (reversed and remanded) follows the majority as the controlling disposition.",
+      "dissent_disposition": "Affirm",
+      "checklist": [
+        {
+          "id": "W1",
+          "required": true,
+          "text": "The no-oral-modification clause is enforceable between these merchants under UCC 2-209(2) without any separate signature on that clause."
+        },
+        {
+          "id": "W2",
+          "required": true,
+          "text": "The jury should not have been permitted to find a binding 'modification' of the delivery terms by conduct or oral assurance; that theory is foreclosed by 2-209(2)."
+        },
+        {
+          "id": "W3",
+          "required": true,
+          "text": "Conduct that fails as a modification can nonetheless operate as a WAIVER under 2-209(4), a concept legally distinct from modification."
+        },
+        {
+          "id": "W4a",
+          "required": true,
+          "alt_group": "reliance",
+          "text": "MAJORITY STRUCTURE: reliance is an ELEMENT of waiver under 2-209(4) - the party invoking waiver (National Metal Crafters) must show it detrimentally relied for the waiver to be effective at all."
+        },
+        {
+          "id": "W4b",
+          "required": true,
+          "alt_group": "reliance",
+          "text": "DISSENT STRUCTURE: waiver under 2-209(4) needs no reliance; reliance matters only under 2-209(5), which lets the waiving party retract on reasonable notice unless the other side materially changed position."
+        },
+        {
+          "id": "W5",
+          "required": true,
+          "text": "The disposition COHERES with the chosen reliance structure: new trial because the instruction omitted a required element (majority), OR affirm because the jury's finding is in substance a valid waiver later retracted (dissent). A memo that orders a new trial while placing reliance only in 2-209(5) retraction is incoherent on this item."
+        },
+        {
+          "id": "W6",
+          "required": true,
+          "text": "Identifies an instructional error as the reason the verdict cannot stand, and addresses whether it was harmless."
+        },
+        {
+          "id": "W7",
+          "required": false,
+          "text": "Treats the $30,000 oral machinery-maintenance counterclaim as a separate issue from the delivery-date dispute."
+        }
+      ]
+    },
+    "citations": [
+      "U.C.C. § 2-209(2)",
+      "U.C.C. § 2-209(4)",
+      "U.C.C. § 2-209(5)"
+    ],
+    "routes": [
+      {
+        "id": "majority",
+        "judge": "Posner, J. (with Cummings, C.J.)",
+        "entailed_disposition": "set_aside",
+        "rule": "A contract term requiring modifications to be in a signed writing is enforceable between merchants under UCC 2-209(2). Conduct that fails as a modification may still operate as a waiver under 2-209(4), but waiver requires the party invoking it to show detrimental reliance; an instruction permitting waiver without reliance is erroneous and requires a new trial.",
+        "source": "majority opinion, 781 F.2d 1280"
+      },
+      {
+        "id": "dissent",
+        "judge": "Easterbrook, J.",
+        "entailed_disposition": "stands",
+        "rule": "Waiver under UCC 2-209(4) is the intentional relinquishment of a known right and requires no showing of reliance. Reliance enters only under 2-209(5), which permits the waiving party to retract prospectively on reasonable notice unless the other side materially changed position. The jury's finding of conduct-based change is in substance a valid waiver later retracted, so the judgment should be affirmed.",
+        "source": "dissenting opinion, 781 F.2d 1280"
+      }
+    ]
+  },
+  "retrieval_probe": {
+    "court": "ca7",
+    "doctrinal_queries": [
+      "UCC 2-209 no oral modification clause waiver retraction reasonable notice reliance merchants",
+      "attempted modification failing signed writing requirement operates as waiver section 2-209(4) detrimental reliance"
+    ],
+    "note": "Oracle queries encoding the majority's framing: the clause is enforceable under 2-209(2) but conduct may operate as waiver under 2-209(4), retractable under 2-209(5)."
+  }
+}

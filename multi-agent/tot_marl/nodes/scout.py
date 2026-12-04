@@ -1,13 +1,7 @@
-"""Scout layer. Each scout owns one asymmetric slice of the corpus (blueprint
-Section 2: "no single scout can solve the task alone"). The number of scouts
-isn't fixed at graph-compile time, so the fan-out uses Send rather than a
-static edge - this is LangGraph's map-reduce pattern, applied to scouts
-instead of documents.
-"""
+"""Scout layer: dynamic Send fan-out over asymmetric corpus slices."""
 from langchain_core.prompts import ChatPromptTemplate
 from langgraph.types import Send
-
-from ..llm import get_llm
+from ..llm import get_llm, invoke_structured
 from ..schemas import ExtractedFacts
 from ..state import GraphState
 
@@ -22,17 +16,12 @@ _PROMPT = ChatPromptTemplate.from_messages([
     ("human", "{raw_text}"),
 ])
 
-
 def dispatch_scouts(state: GraphState) -> list[Send]:
-    return [
-        Send("scout", {"scout_slice": s, "case_id": state["case_id"]})
-        for s in state["scout_slices"]
-    ]
-
+    return [Send("scout", {"scout_slice": s, "case_id": state["case_id"]}) for s in state["scout_slices"]]
 
 def scout_node(payload: dict) -> dict:
     slice_ = payload["scout_slice"]
     chain = _PROMPT | get_llm().with_structured_output(ExtractedFacts)
-    result: ExtractedFacts = chain.invoke({"role": slice_["role"], "raw_text": slice_["raw_text"]})
+    result, calls = invoke_structured(chain, {"role": slice_["role"], "raw_text": slice_["raw_text"]})
     tagged = [f"[{slice_['role']}] {fact}" for fact in result.facts]
-    return {"shared_facts": tagged, "llm_call_count": 1}
+    return {"shared_facts": tagged, "llm_call_count": calls}

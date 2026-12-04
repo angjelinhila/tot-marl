@@ -1,0 +1,7 @@
+# GPU box only. Every import is deferred inside a function, so the laptop
+# test suite passes without these.
+torch>=2.1
+transformers>=4.44
+trl>=0.12   # on Python 3.9 pip resolves <=0.19; 0.20+ needs 3.10
+peft>=0.12
+accelerate>=0.30

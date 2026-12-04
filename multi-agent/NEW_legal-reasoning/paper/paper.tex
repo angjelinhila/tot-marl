@@ -1,0 +1,259 @@
+\documentclass[11pt]{article}
+\usepackage[final]{acl}
+\usepackage{times}
+\usepackage{latexsym}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{microtype}
+% \usepackage{inconsolata}  % not installed here; harmless to re-enable on Overleaf
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{amsmath,amssymb}
+\usepackage{enumitem}
+\usepackage{xcolor}
+
+\title{Learning Sound Legal Reasoning: Post-Training a 4B Model on Verifiable Element-Level Rewards}
+
+\author{Angjelin Hila \and Jianghui Li \and Saina Rezvani \\
+  The University of Texas at Austin \\
+  \texttt{\{angjelin.hila, jianghui.li, saina.rezvani\}@utexas.edu}}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Legal benchmarks score the answer, but models often reach the right answer through unsound reasoning. We ask whether post-training can make a small open model's legal reasoning \emph{sound}---every premise it asserts true and its conclusion following from them---and not merely correct. On LegalBench's element-structured rule-application tasks (hearsay, diversity jurisdiction; 1,935 instances with gold labels for every element), we train Qwen3-4B with LoRA in four stages. GRPO on the verdict label raises accuracy 7.6 points but leaves soundness unchanged ($z{=}0.9$) and \emph{grows} the share of right-answer-wrong-reason completions from 21\% to 26\%. Supervised fine-tuning on the model's own verified-sound completions, then DPO or GRPO on a soundness reward computed from gold element labels, raises soundness from 62\% to 84\% (DPO) and 89\% (GRPO), with no LLM judge in the loop. All gains are on the deterministic task; soundness on hearsay, which requires judgment about purpose and assertion, did not move---and the frontier model is itself at only 68\% soundness there, with a quarter of its correct verdicts resting on a wrong premise. Verifiable-reward post-training reaches exactly as far as the gold labels reach.\footnote{Code, data splits and evaluation files: \url{https://github.com/angjelinhila/tot-marl}}
+\end{abstract}
+
+\section{Introduction}
+
+Legal judgment prediction is a mature task: outcome accuracy reaches 70\% on the US Supreme Court from pre-decision data alone \citep{katz2017general} and higher on narrower benchmarks. The metric is blind to how the conclusion was reached. \citet{mishra2025shortcomings} separate \emph{soundness} (the share of reasoning steps free of error) from \emph{correctness} (every step sound and the answer right) and find the strongest model they test at 78\% soundness but 45\% correctness, with ``correct conclusion from false premises'' a common error in larger models. \citet{thlija2026faithfulness} find that supervised fine-tuning on expert explanations \emph{lowers} step-level faithfulness while making prose more plausible.
+
+This is the gap post-training must address. Prompting with error taxonomies gains at most a few points \citep{mishra2025shortcomings}. Training on the outcome label---the standard recipe---optimises exactly the quantity that hides the problem. What is needed is a training signal on the reasoning path, and for that signal to be trustworthy it must be verifiable rather than judged.
+
+\paragraph{Central question.} For element-structured legal rule application, does post-training a 4B open-weights model on a verifiable \emph{reasoning} reward provide a meaningful benefit over a strong prompting baseline and over post-training on the \emph{outcome} reward, and what evidence supports that?
+
+\paragraph{What we found.} Zero-shot, Qwen3-4B reaches the correct verdict on 83\% of held-out instances and reasons soundly on 62\%: one answer in five is right for the wrong reason. GRPO on the verdict raises accuracy to 90\% while soundness stays at 64\% ($z{=}0.9$) and the wrong-reason share rises to 26\%. SFT on the model's own verified-sound outputs, followed by DPO or GRPO on an element-level soundness reward, reaches 84\% and 89\% soundness respectively---closing three quarters of the gap to a frontier model---with every reward computed from the dataset's gold element labels. The gain is confined to the deterministic task. On hearsay, where the hard element is a judgment about purpose, soundness is 11--13 of 31 at every stage; the frontier model reaches 68\%, with 23\% of its answers correct but unsound.
+
+\section{Related Work}
+
+\paragraph{Measuring legal reasoning.} LegalBench \citep{guha2023legalbench} organises 162 tasks into six reasoning types and reports that models perform worst on rule-application, where an explanation must exhibit the correct legal inferences. Its rule-application tasks ship element-level gold, which we use. \citet{mishra2025shortcomings} and \citet{thlija2026faithfulness} supply the soundness and faithfulness framing; \citet{fan2026lexam} and \citet{yang2026appellategen} report the same accuracy-versus-reasoning gap on exams and appellate generation. \citet{ren2026rightanswer} reach the same conclusion in frontier science. All are evaluation papers; none trains against the gap.
+
+\paragraph{Training legal reasoning.} \citet{cai2026lexreward}, \citet{zhao-etal-2026-ialr}, \citet{xie2025lexchain} and \citet{rado2026} post-train on Chinese legal text with DPO and GRPO, scoring reasoning with rubric-derived LLM judges or learned reward models. \citet{li2026legaldrill} synthesise preference pairs for small models. Our work differs in two respects: US law, and a reward computed from gold element labels with no judge. \citet{mahmoud2026reward} show why that matters---under rubric-based RL, judges that trained the policy prefer it while independent judges do not.
+
+\paragraph{Methods.} GRPO \citep{shao2024deepseekmath} is RL with group-relative advantages and no value network; its known failure mode, zero-variance groups, is addressed by dynamic sampling in DAPO \citep{yu2025dapo}. DPO \citep{rafailov2023dpo} optimises a contrastive preference objective offline. Rejection-sampling fine-tuning---SFT on self-generated outputs filtered by a verifier---is the SFT variant we use.
+
+\section{Data}
+
+We use seven rule-application tasks from LegalBench, the one public legal benchmark with ground truth for every element of the governing rule.
+
+\paragraph{Hearsay} (Federal Rule of Evidence 801, as LegalBench frames it). Three conjunctive elements: is there a \emph{statement}; was it made \emph{out of court}; is it offered for its \emph{truth}. 99 hand-written instances in five slices, each designed to turn on one element (standard hearsay; non-verbal hearsay; non-assertive conduct; statement made in court; not introduced to prove truth). The slice name fixes the gold element pattern: ``non-assertive conduct'' means the statement element is false and the other two true.
+
+\paragraph{Diversity jurisdiction} (28 U.S.C.\ \S1332, simplified). Two conjunctive elements: \emph{complete diversity} (no plaintiff shares a state with any defendant) and \emph{amount in controversy} (some plaintiff--defendant pair's claims exceed \$75,000). 1,836 template-generated instances across six templates of increasing structure, from one plaintiff, one defendant, one claim to two plaintiffs, two defendants, two claims each. The amount element hides a sub-rule the text does not state: claims aggregate within a plaintiff--defendant pair but never across plaintiffs or defendants \citep{snyder1969}. The generator ships both element labels with every row (\texttt{parties\_are\_diverse}, \texttt{aic\_is\_met}).
+
+\paragraph{Construction and split.} We load all seven tasks from the HuggingFace release, derive element gold as above, and resplit 70/30 with a fixed seed: 1,354 training, 581 test (550 diversity, 31 hearsay). Labels are 55\% No. We verified 100\% of rows yielded element gold and that the official LegalBench test rows are retained in a field for comparable reporting. No element label was authored by us.
+
+\paragraph{Why these tasks.} Diversity is deterministic once parsed---a script solves it. Its value is as a probe: every step has a checkable answer, so right-answer-wrong-reason can be counted with no measurement noise. Hearsay is the task that needs a language model; whether conduct is assertive or a statement is offered for its truth are judgments. The frontier model we use as a ceiling is at 100\% soundness on diversity and 68\% on hearsay.
+
+\section{Approach}
+
+\paragraph{Learning problem.} The model writes a free-form analysis and closes with one tag per element and a verdict (Appendix~\ref{app:prompt}). The scorer reads only the tags. Let $m$ be the model's element claims, $g$ the gold elements, $R$ the rule (a conjunction), $\hat y$ the verdict and $y^*{=}R(g)$. Three independent checks: \textbf{premises true} ($m{=}g$); \textbf{inference valid} ($\hat y{=}R(m)$---the verdict follows from the model's own premises; $R(m)$ is what those premises entail, not a judgment of their truth); \textbf{conclusion correct} ($\hat y{=}y^*$). \emph{Sound} is the first two together. Soundness entails correctness; the converse fails, and on a conjunction the failure lives on the No side: gold is No because element $A$ fails, the model wrongly believes $A$ holds but wrongly believes $B$ fails, and still says No.
+
+Every completion is one of three cells that sum to one: sound; correct but unsound; wrong. The middle cell is what outcome-only evaluation cannot see.
+
+\paragraph{Four stages, one adapter set} (the $x$-axis of Figure~\ref{fig:cells}). All stages train the same LoRA adapters on Qwen3-4B-Instruct; the first three are sequential, the last two are parallel branches.
+
+\textit{Phase 1: GRPO on the verdict.} Reward $+1$ if the parsed verdict matches gold, $0$ if not, $-0.5$ if none parsed. This is the standard verifiable-reward recipe and our control.
+
+\textit{Phase 2a: SFT on verified-sound self-samples.} Sample the Phase 1 model 8 times per training instance at temperature 1.0 (10,832 completions); keep the sound ones; deduplicate (6,635); one epoch of SFT. Imitation of the model's own outputs, filtered mechanically.
+
+\textit{Phase 2b, branch 1: DPO.} From the same samples, pair a sound and an unsound completion on each instance that has both, preferring a rejected member with the same verdict so the pair differs only in element path. 264 pairs, 151 minimal. The preference is the gold rule \emph{sound beats unsound}.
+
+\textit{Phase 2b, branch 2: GRPO on a soundness reward.} $R_N = 0.15\cdot\mathbb{1}[\text{tags}] + 0.85\cdot\text{element acc.}\cdot(1 \text{ if coherent else } 0.5)$. Multiplicative so that valid inference from false premises earns at most half credit. 100 steps, group 8.
+
+\paragraph{Design choices.} The output contract makes scoring mechanical and is the reason no judge is needed. Phase 1 before SFT establishes competence on the verdict and isolates what label reward alone does. SFT before either reinforcement branch ensures the model reliably produces the format and has seen sound reasoning before a reward tries to sharpen it. The two branches share initialisation and signal so they differ only in optimiser.
+
+\section{Experimental Setup}
+
+\paragraph{Model.} Qwen3-4B-Instruct-2507, LoRA rank 16, $\alpha{=}32$, dropout 0.05, on q/k/v/o and gate/up/down projections in every layer ($\sim$33M trainable, 0.8\%). One A100-40GB on TACC Lonestar6; roughly eight node-hours in total.
+
+\paragraph{Baseline.} Zero-shot Qwen3-4B with the same prompt used for training, which states the rule's elements explicitly and asks for element-by-element analysis (Appendix~\ref{app:prompt}). This is the strongest prompting baseline short of few-shot: the model is told exactly which conditions to resolve. We also report Claude (zero-shot, same prompt) as a ceiling; it is never in the training loop. Phase 1 serves as a second baseline---post-training on the outcome, the method the field uses.
+
+\paragraph{Training.} GRPO: group 8, 100 steps, lr $10^{-5}$, temperature 1.0, 400-token completion cap (in hindsight too short; \S\ref{sec:analysis}). SFT: 1 epoch, lr $10^{-5}$, batch $4{\times}2$. DPO: $\beta{=}0.1$, 1 epoch, lr $10^{-5}$. Settings were chosen from TRL defaults and smoke tests; Table~\ref{tab:hyper} (Appendix) gives each with its reason.
+
+\paragraph{Evaluation.} Greedy decoding on the 581 held-out instances. Primary metric: soundness. Also the three-cell partition, coherence, element accuracy, macro-F1, and per-element precision/recall. Gold is the benchmark's; no rubric and no judge. Phase 1 and both Phase 2b branches are evaluated at a 1,200-token cap after a 600-token cap truncated 13\% of one arm mid-reasoning; Phase 0 and 2a at 600, where neither was truncated. 95\% Wilson intervals are reported on soundness.
+
+\section{Results}
+
+\begin{table*}[t]
+\centering\small
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{llcccccc}
+\toprule
+Arm & signal & sound [95\% CI] & correct, unsound & wrong & coherence & elem.\ acc. & macro-F1 \\
+\midrule
+Claude zero-shot (ceiling) & --- & 0.983 & 0.012 & 0.005 & 1.000 & 0.991 & --- \\
+Phase 0: Qwen zero-shot & none & 0.618 [.578, .657] & 0.210 & 0.172 & 0.701 & 0.853 & 0.835 \\
+Phase 1: GRPO & verdict & 0.644 [.604, .682] & \textbf{0.260} & 0.096 & 0.728 & 0.838 & 0.904 \\
+Phase 2: SFT & sound samples & 0.754 [.717, .787] & 0.196 & 0.050 & 0.821 & 0.877 & 0.956 \\
+Phase 2: SFT$\to$DPO & + 264 pairs & 0.842 [.810, .869] & 0.129 & \textbf{0.029} & 0.921 & 0.914 & \textbf{0.972} \\
+Phase 2: SFT$\to$GRPO & + $R_N$ & \textbf{0.890} [.862, .913] & \textbf{0.065} & 0.045 & \textbf{0.945} & \textbf{0.952} & --- \\
+\bottomrule
+\end{tabular}
+\caption{Main result, $n{=}581$. The first three numeric columns partition every completion. Rows are sequential through SFT; the last two are parallel branches from the SFT adapters. Two-proportion tests on soundness: Phase 0$\to$1 $z{=}0.9$ (n.s.); Phase 1$\to$SFT $z{=}4.1$; SFT$\to$DPO $z{=}3.7$; SFT$\to$GRPO $z{=}6.1$; DPO vs GRPO $z{=}2.4$.}
+\label{tab:main}
+\end{table*}
+
+\begin{figure*}[t]\centering\includegraphics[width=0.92\linewidth]{fig_cells_by_task.pdf}
+\caption{Three cells by task and stage. On hearsay the frontier model's correct-but-unsound cell is 0.23---a quarter of its right answers rest on a wrong premise---and every training stage sits in a flat band at 0.35--0.42 sound. On diversity the frontier is at ceiling and training closes most of the gap.}\label{fig:cells}\end{figure*}
+
+Table~\ref{tab:main} and Figure~\ref{fig:cells}. Three findings.
+
+\textbf{Label reward teaches the label.} Phase 1 raises accuracy 7.6 points. Soundness moves 2.6 points, within noise. The correct-but-unsound cell \emph{grows} from 0.210 to 0.260: of roughly 40 newly correct verdicts, about 28 are reached through wrong premises.
+
+\textbf{SFT does the most.} Imitating 6,635 verified-sound self-samples raises soundness 11.0 points and accuracy 4.6; invalid-inference cases fall from 29 to 3.
+
+\textbf{Both branches improve further.} DPO adds 8.8 points of soundness and reaches the fewest wrong verdicts. GRPO adds 13.6, halves the correct-but-unsound cell relative to DPO, and reaches the highest element accuracy and coherence. The difference between branches is significant ($z{=}2.4$).
+
+\begin{table}[t]
+\centering\small
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{lcc@{\hskip 8pt}cc}
+\toprule
+ & \multicolumn{2}{c}{hearsay ($n{=}31$)} & \multicolumn{2}{c}{diversity ($n{=}550$)} \\
+Arm & corr. & sound & corr. & sound \\
+\midrule
+Claude & 0.90 & 0.68 & 1.00 & 1.00 \\
+Phase 0 & 0.65 & 0.39 & 0.84 & 0.63 \\
+Phase 1 & 0.61 & 0.36 & 0.92 & 0.66 \\
+SFT & 0.61 & 0.39 & 0.97 & 0.77 \\
+SFT$\to$DPO & 0.68 & 0.39 & \textbf{0.99} & 0.87 \\
+SFT$\to$GRPO & 0.65 & 0.42 & 0.97 & \textbf{0.92} \\
+\bottomrule
+\end{tabular}
+\caption{Per task. Hearsay soundness 95\% CIs are $\pm 0.16$; every arm is within one interval of zero-shot.}
+\label{tab:task}
+\end{table}
+
+\textbf{All gain is diversity, and the frontier shares the split} (Table~\ref{tab:task}, Figure~\ref{fig:cells}). Diversity soundness rises 0.63$\to$0.92. Hearsay is 11--13 of 31 at every stage. The frontier model is at 1.00 soundness on diversity and 0.68 on hearsay, where 0.23 of its completions are correct but unsound---all compensating errors on the truth or statement element. The task that resists our training is the task the frontier has not solved either.
+
+\section{Analysis}
+\label{sec:analysis}
+
+\paragraph{Where diversity fails.} Precision and recall on the \texttt{amount} element localise the error. Recall is 1.00 at every stage: the model never misses a genuinely met threshold. Every error is a false ``met''---precision 0.81 zero-shot, 0.84 after SFT, 0.91 after DPO. That is the one-directional signature of summing across plaintiffs; in the prose we find \$50,000 per plaintiff written as \$100,000. By template (Table~\ref{tab:tmpl}, Appendix), within-pair aggregation is handled and the two-plaintiff templates are where soundness drops. On the hardest template DPO keeps the verdict (0.98) and loses the elements (0.56 sound); GRPO gives up verdicts (0.87) and gets elements right more often (0.71). DPO also introduced a compensating bias on \texttt{complete\_diversity}---precision 1.00, recall 0.84, from 0.85/0.98---trading one error for another at equal F1.
+
+\paragraph{Where hearsay fails.} \texttt{for\_truth} precision and recall are both mediocre at every stage (0.76/0.64 zero-shot). About 5 of 6 not-for-truth cases are called for-truth \emph{and} about 9 of 25 genuine ones are missed. The errors run both ways: the model lacks the distinction between what a statement asserts and what it is offered to prove, rather than being miscalibrated on it. SFT on 95\%-diversity data lowered \texttt{for\_truth} F1 from 0.70 to 0.62.
+
+\paragraph{Why the signal reached one task.} Both reinforcement methods need variance on the same instance: GRPO needs samples in a group to earn different rewards; DPO needs one sound and one unsound completion to pair. Hearsay failures were uniform---0 of 6 on ``not for truth'' across every sample---so there was nothing to reinforce and no pair to form. Diversity failures were probabilistic. Reinforcement learning sharpens what a policy already sometimes does; it does not supply a concept the policy lacks. For hearsay, imitation of correct examples would have to precede reward, and our imitation data was the other task.
+
+\begin{figure}[t]\centering\includegraphics[width=\linewidth]{fig_learning_curves.pdf}
+\caption{Training dynamics. (a)~GRPO reward does not trend; batch composition dominates. (b)~Up to 40\% of Phase 1 rollouts truncated at the 400-token cap. (c, d)~SFT and DPO are clean.}\label{fig:curves}\end{figure}
+
+\paragraph{Training reward is not a progress indicator here.} Figure~\ref{fig:curves}(a). Both GRPO runs log a group reward that swings between 0.3 and 0.9 across consecutive points with no trend; each point is 80 completions over a random mix of templates. The soundness-reward run shows 70--90\% zero-variance groups and a flat mean, and evaluates at $+13.6$. We initially misread that trace as a failure to train. The held-out evaluation is the progress measure.
+
+\paragraph{Truncation inside training.} Figure~\ref{fig:curves}(b). At the 400-token training cap, up to 40\% of Phase 1 rollouts were cut before the verdict tag, parsed as no verdict, and scored $-0.5$. The label reward was noisier than the method requires.
+
+\paragraph{DPO versus GRPO.} From the same SFT adapters and the same signal source, GRPO reached higher soundness. Two confounds: DPO's pairs were sampled from the Phase 1 model and applied to the SFT model---one stage stale---while GRPO sampled on-policy; and $R_N$ is graded, so two unsound completions still differ in reward, where DPO's preference is binary. Per training example, DPO's gain is roughly twice GRPO's and sixteen times SFT's (Figure~\ref{fig:gain}, Appendix). The optimiser comparison is suggestive, not clean.
+
+\paragraph{The reward signal.} The verdict label sees nothing of the path and let elements drift. $R_N$ sees the tags and the inference but not the prose: a completion that computes \$68,000 correctly in text and tags \texttt{amount=yes} is scored unsound; one that pools plaintiffs to \$100,000 and tags \texttt{amount=no} by slip is scored sound. We found both directions in a small read and did not measure the rate. The dataset could supply richer gold at no annotation cost---pair totals for diversity, a purpose category for hearsay's truth element---which would turn the aggregation and purpose errors into scored sub-steps. The layer this project built, element-level verification, is the source of every gain; the layer it could not build, reasoning verification for judgment elements, is where hearsay sits.
+
+\section{Conclusion}
+
+Does post-training provide a meaningful benefit beyond a strong baseline? On the deterministic task, decisively: soundness 62\%$\to$89\% ($z{=}6.1$ over SFT alone; $z{>}8$ over zero-shot), with every reward computed from gold element labels and no judge. Post-training on the \emph{outcome} does not: it raises accuracy and increases the share of right answers reached for wrong reasons. On the task requiring judgment, no: soundness did not move, because the model lacked a concept that no reward can supply and the imitation data that could have supplied it was the other task. The strongest conclusion the evidence supports is that verifiable-reward post-training improves legal reasoning soundness exactly as far as the gold labels reach. Next: on-policy DPO to remove the stale-pair confound; a hearsay-only SFT pass seeded from a stronger model; an element-classifier baseline to test whether the generated reasoning is load-bearing on the deterministic task; and three seeds.
+
+\section*{Limitations}
+
+Soundness is measured on the structured tags; the free-text reasoning is trained but not verified, and a tag--prose agreement check was not done. Hearsay is 31 test instances with per-slice counts of 4--9; its intervals are $\pm 0.16$. Every arm was run once. DPO's pairs were one stage stale relative to its initialisation, confounding the optimiser comparison. No element-classifier baseline was run, so whether the generated prose is load-bearing on diversity is untested. Coherence as a lookup requires a Boolean rule; multi-factor balancing tests are out of scope. Diversity is solvable by a script and serves as a probe, not a capability. Up to 40\% of Phase 1 training rollouts were truncated. Results are one model family at one size. Few-shot prompting was not evaluated as a baseline.
+
+\section*{Ethics Statement}
+
+The data are public benchmark instances under CC-BY-4.0 with fictional parties; no personal information is involved. The model is not fit for legal advice: it is trained on simplified rules and scored on a benchmark's framing of them, and the hearsay result shows it does not hold the concepts a practitioner would need. A system deployed on the strength of its verdict accuracy would be right for the wrong reasons one time in five before training and one in eight after. Diversity's templates use English first names and US states only.
+
+\section*{Individual Contributions}
+
+\textcolor{red}{[To be written by the team. Suggested: Hila---project design, evaluation framework, TACC pipeline, analysis, writing. Li---Phase 1 GRPO baseline on COLD cases, LoRA/GRPO infrastructure. Rezvani---\ldots]}
+
+\section*{AI Use Statements}
+
+\textcolor{red}{[One short statement per author. The course requires disclosure. An accurate statement for the first author would note that Claude was used throughout for code generation, debugging, TACC job scripting, figure generation, and drafting of this report, and that the analysis and interpretation were developed in conversation and then reviewed and edited by the author.]}
+
+\bibliography{references}
+
+\appendix
+
+\section{Prompt and output contract}
+\label{app:prompt}
+
+System: \textit{You are a careful law student applying a fixed legal rule to a fact pattern. Work element by element. Your final verdict must follow from your element answers.}
+
+User (hearsay instance): the fact pattern, then: \textit{Analyse this under the governing rule, one element at a time. Explain your reasoning for each element, then close with exactly these tags, one per element, and a verdict:}
+\begin{quote}\small\ttfamily
+<element id="statement">yes|no</element> -- Was there a statement---a verbal, written or assertive-conduct assertion?\\
+<element id="out\_of\_court">yes|no</element> -- Was it made outside the current trial or hearing?\\
+<element id="for\_truth">yes|no</element> -- Is it offered to prove the truth of the matter it asserts?\\
+<disposition>Yes|No</disposition>
+\end{quote}
+\textit{Your verdict must follow from your element answers.}
+
+\section{Hyperparameters}
+
+\begin{table}[h]
+\centering\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{p{2.2cm}p{1.9cm}p{3.1cm}}
+\toprule
+Setting & Value & Reason \\
+\midrule
+LoRA & $r{=}16$, $\alpha{=}32$ & $\alpha{=}2r$; smallest $r$ that fit the format in smoke tests \\
+LoRA targets & q,k,v,o, gate,up,down & rule knowledge lives in MLP \\
+GRPO group & 8 & variance without doubling memory \\
+GRPO steps & 100 & $\sim$2 h on one A100 \\
+GRPO temp.\ & 1.0 & 0.7 collapsed groups \\
+GRPO cap & 400 tok & throughput; too short \\
+SFT & 1 ep, lr $10^{-5}$ & avoid memorising own text \\
+DPO & $\beta{=}0.1$, 1 ep & TRL default; strong anchor for 264 pairs \\
+$R_N$ weights & .15 / .85$\times$(1,.5) & coherence multiplicative \\
+Eval cap & 1,200 tok & 600 truncated 13\% \\
+\bottomrule
+\end{tabular}
+\caption{Hyperparameters.}
+\label{tab:hyper}
+\end{table}
+
+\section{Supplementary results}
+
+\begin{table}[h]
+\centering\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lccc}
+\toprule
+Template & SFT & $\to$DPO & $\to$GRPO \\
+\midrule
+1P$\cdot$1D$\cdot$1 & 0.90 & 1.00 & 0.99 \\
+1P$\cdot$2D$\cdot$1 & 0.78 & 0.89 & 0.97 \\
+1P$\cdot$1D$\cdot$2 & 0.84 & 0.97 & 0.91 \\
+2P$\cdot$1D$\cdot$1 & 0.82 & 0.88 & 0.99 \\
+2P$\cdot$1D$\cdot$2 & 0.65 & 0.91 & 0.91 \\
+2P$\cdot$2D$\cdot$2 & 0.63 & 0.56 & \textbf{0.71} \\
+\bottomrule
+\end{tabular}
+\caption{Soundness by diversity template (plaintiffs$\cdot$defendants$\cdot$claims).}
+\label{tab:tmpl}
+\end{table}
+
+\begin{figure}[h]\centering\includegraphics[width=\linewidth]{fig_three_cells.pdf}
+\caption{Three cells by stage, both tasks pooled ($n{=}581$).}\end{figure}
+
+\begin{figure}[h]\centering\includegraphics[width=0.9\linewidth]{fig_gain_per_stage.pdf}
+\caption{Soundness gain per stage and per 1,000 training examples.}\label{fig:gain}\end{figure}
+
+\begin{figure}[h]\centering\includegraphics[width=\linewidth]{fig_per_task.pdf}
+\caption{Per-task trajectories; shading is the correct-but-unsound gap.}\end{figure}
+
+\begin{figure}[h]\centering\includegraphics[width=0.85\linewidth]{fig_coh_vs_elem.pdf}
+\caption{Element accuracy against coherence by stage.}\end{figure}
+
+\begin{figure}[h]\centering\includegraphics[width=\linewidth]{fig_templates.pdf}
+\caption{Soundness by diversity template, three Phase 2 arms.}\end{figure}
+
+\end{document}

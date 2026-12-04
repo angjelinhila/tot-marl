@@ -1,68 +1,25 @@
-"""Metrics, split by whether they need ground truth we don't have yet.
-
-Tier 1/2 (below, `NotImplementedError`): need a real pilot case's actual
-outcome/citations to compare against. Left failing loudly on purpose rather
-than returning a fake number - see docs/EVALUATION.md for the full tier
-breakdown.
-
-Cooperation metrics (below that): computable from a rollout alone, no ground
-truth needed. These run today, on every episode - see history.py.
-"""
+"""Tier 1/2 ground-truth stubs, plus computable-now cooperation metrics."""
 import re
 from collections import Counter
 
-
-# --- Evaluation Point 1: task performance (needs ground truth - pending pilot set) ---
-
 def factual_grounding_rate(final_answer: str, shared_facts: list[str]) -> float:
-    """% of claims in final_answer traceable to shared_facts."""
     raise NotImplementedError
-
 
 def citation_accuracy(final_answer: str, ground_truth_citations: list[str]) -> float:
-    """Are the cases/statutes cited in final_answer real and on-point."""
     raise NotImplementedError
-
 
 def outcome_match(final_answer: str, ground_truth_outcome: str) -> float:
-    """Did the predicted outcome match the real decision."""
     raise NotImplementedError
-
-
-# --- Evaluation Point 2: cooperation quality (needs ground truth) ---
 
 def branch_pruning_accuracy(rollout_log: list[dict], correct_branch_id: str) -> float:
-    """Did the Critic prune everything except (something that led to) the
-    correct branch, without pruning the correct one along the way."""
     raise NotImplementedError
-
 
 def synthesis_redundancy_retention(final_answer: str, surviving_branches: list[dict]) -> float:
-    """Harmonic mean of redundancy (low duplication of source material) and
-    retention (how much of the winning branches' substance survived), each
-    on a 0-10 LLM-judged scale. Directly adapted from the document-merging
-    evaluation in Besta et al., "Graph of Thoughts" (AAAI-24 /
-    arXiv:2308.09687) - our Synthesis step IS a document-merging task
-    (surviving branches -> one memo), and this metric formalizes exactly
-    the over-quoting failure mode we found by eyeballing the 2026-09
-    transcript: a memo that's mostly verbatim quotes scores low on
-    redundancy even if it scores high on retention, and the harmonic mean
-    (unlike an average) punishes that imbalance rather than hiding it.
-
-    Needs an LLM-judge call (their method: query 3x per value, average) -
-    not implemented yet, hence the raise. Requires a human-validated judge
-    prompt first, per the Tier 2 caution in docs/EVALUATION.md.
-    """
     raise NotImplementedError
-
-
-# --- Computable today: structural cooperation metrics, no ground truth needed ---
 
 _ROLE_TAG = re.compile(r"^\[(.*?)\]\s*(.*)$")
 
-
 def _gini(values: list[float]) -> float:
-    """Standard discrete Gini coefficient. 0 = perfectly even, 1 = fully concentrated."""
     values = [v for v in values if v >= 0]
     if not values or sum(values) == 0:
         return 0.0
@@ -71,14 +28,7 @@ def _gini(values: list[float]) -> float:
     cum = sum((i + 1) * v for i, v in enumerate(values))
     return (2 * cum) / (n * sum(values)) - (n + 1) / n
 
-
-def _best_matching_role(support_text: str, shared_facts: list[str]) -> str | None:
-    """Support strings don't reliably keep the scout's [role] prefix even when
-    the prompt asks for a verbatim quote (see the 2026-09 transcript) - so we
-    recover it by word-overlap against the tagged shared_facts pool instead of
-    assuming an exact match. Heuristic, not exact; documented as such in
-    docs/EVALUATION.md.
-    """
+def _best_matching_role(support_text: str, shared_facts: list[str]):
     support_words = set(support_text.lower().split())
     best_role, best_overlap = None, 0
     for fact in shared_facts:
@@ -91,38 +41,22 @@ def _best_matching_role(support_text: str, shared_facts: list[str]) -> str | Non
             best_role, best_overlap = role, overlap
     return best_role
 
-
 def branch_support_gini(branches: list[dict], shared_facts: list[str]) -> float:
-    """Among non-pruned branches, how concentrated is their cited support
-    across scout roles? 0 = draws evenly from multiple sources (real
-    cross-source synthesis); close to 1 = leans almost entirely on one
-    source's framing. Inspired by the Gini-over-agents metric in the
-    zero-cost-collaboration paper (arXiv:2604.07821), applied to source
-    attribution instead of task completions.
-    """
     all_roles = {m.group(1) for f in shared_facts if (m := _ROLE_TAG.match(f))}
     if len(all_roles) < 2:
-        return 0.0  # only one source exists at all - "concentration" isn't a meaningful question
-
+        return 0.0
     surviving = [b for b in branches if b["status"] != "pruned"]
-    role_counts: Counter = Counter({role: 0 for role in all_roles})  # unused roles must count as 0
+    role_counts: Counter = Counter({role: 0 for role in all_roles})
     for b in surviving:
         for s in b.get("support", []):
             role = _best_matching_role(s, shared_facts)
             if role:
                 role_counts[role] += 1
     if sum(role_counts.values()) == 0:
-        return 0.0  # no support matched any role - nothing to measure
+        return 0.0
     return _gini(list(role_counts.values()))
 
-
 def branch_diversity(branches: list[dict]) -> float:
-    """Did the initial (depth-0, freshly-created) branches actually explore
-    different theories, or converge on the same one despite being told to
-    diverge? 0 = identical support sets (no real diversity), 1 = fully
-    disjoint. Cheap lexical-overlap proxy, not semantic - good enough to
-    flag convergence, not to grade argument quality.
-    """
     initial = [b for b in branches if b.get("support")]
     if len(initial) < 2:
         return 0.0
@@ -139,3 +73,83 @@ def branch_diversity(branches: list[dict]) -> float:
     if not similarities:
         return 0.0
     return 1.0 - (sum(similarities) / len(similarities))
+
+
+# --- Established diversity metrics (replace the ad-hoc Jaccard proxy above) ---
+#
+# Neither Tree of Thoughts (Yao et al. 2023) nor Graph of Thoughts (Besta et al.
+# 2024) defines a diversity metric over sibling branches - GoT's structural
+# measures are volume and latency. So we use the standard text-generation
+# diversity metrics instead:
+#   distinct_n  - Li et al. 2016, "A Diversity-Promoting Objective Function for
+#                 Neural Conversation Models": unique n-grams / total n-grams.
+#   self_bleu   - Zhu et al. 2018, Texygen: BLEU of each text against the
+#                 others as references; LOWER = more diverse.
+# Both are lexical. The semantic measure (how many genuinely distinct legal
+# theories) is judge-counted in eval/judge.py, because paraphrases of one theory
+# are exactly the failure mode lexical metrics miss.
+
+import math
+
+
+def _tokens(text: str) -> list[str]:
+    return re.findall(r"[a-z0-9§\-']+", text.lower())
+
+
+def _ngrams(tokens: list[str], n: int) -> list[tuple]:
+    return [tuple(tokens[i:i + n]) for i in range(len(tokens) - n + 1)]
+
+
+def distinct_n(texts: list[str], n: int = 2) -> float:
+    """Li et al. 2016. 1.0 = every n-gram across all texts is unique."""
+    all_ng: list[tuple] = []
+    for t in texts:
+        all_ng += _ngrams(_tokens(t), n)
+    return len(set(all_ng)) / len(all_ng) if all_ng else 0.0
+
+
+def _bleu(candidate: list[str], references: list[list[str]], max_n: int = 4) -> float:
+    """Corpus-free sentence BLEU with +1 smoothing and brevity penalty. Enough
+    for a diversity statistic; not a drop-in for sacrebleu."""
+    if not candidate or not references:
+        return 0.0
+    log_p = 0.0
+    for n in range(1, max_n + 1):
+        cand = Counter(_ngrams(candidate, n))
+        if not cand:
+            return 0.0
+        max_ref: Counter = Counter()
+        for ref in references:
+            for ng, c in Counter(_ngrams(ref, n)).items():
+                max_ref[ng] = max(max_ref[ng], c)
+        clipped = sum(min(c, max_ref[ng]) for ng, c in cand.items())
+        log_p += math.log((clipped + 1) / (sum(cand.values()) + 1))
+    closest_ref = min((len(r) for r in references), key=lambda L: (abs(L - len(candidate)), L))
+    bp = 1.0 if len(candidate) > closest_ref else math.exp(1 - closest_ref / max(len(candidate), 1))
+    return bp * math.exp(log_p / max_n)
+
+
+def self_bleu(texts: list[str], max_n: int = 4) -> float:
+    """Zhu et al. 2018. Mean BLEU of each text vs. the others. Lower = more diverse."""
+    toks = [_tokens(t) for t in texts]
+    if len(toks) < 2:
+        return 0.0
+    scores = [_bleu(toks[i], [toks[j] for j in range(len(toks)) if j != i], max_n) for i in range(len(toks))]
+    return sum(scores) / len(scores)
+
+
+def branch_diversity_established(branches: list[dict]) -> dict:
+    """Lexical diversity of the branch hypotheses under the two standard metrics.
+    Operates on hypothesis text (what differs between theories), not cited
+    support (which legitimately overlaps). Includes pruned branches: the
+    question is whether the *proposed* branches were diverse."""
+    texts = [b["hypothesis"] for b in branches if b.get("hypothesis")]
+    if len(texts) < 2:
+        return {"distinct_2": 0.0, "self_bleu": 0.0, "diversity_1_minus_self_bleu": 0.0, "n_branches": len(texts)}
+    sb = self_bleu(texts)
+    return {
+        "distinct_2": round(distinct_n(texts, 2), 4),
+        "self_bleu": round(sb, 4),
+        "diversity_1_minus_self_bleu": round(1.0 - sb, 4),
+        "n_branches": len(texts),
+    }

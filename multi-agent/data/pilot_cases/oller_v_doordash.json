@@ -1,0 +1,114 @@
+{
+  "case_id": "oller-v-doordash",
+  "source": "https://public.courts.in.gov/Decisions/api/Document/Opinion?Id=2Ph2z13BELau8z_I3lsGXHT9Cz9yaLGrtMlz8qgVi2sF5NRRnZutaVBlpwMBxI4H0",
+  "source_note": "Oller v. DoorDash, Inc. and Trey Culvey, Court of Appeals of Indiana, No. 26A-CT-425 (Sept. 18, 2026), opinion by Judge Felix, Judges Altice and Kenworthy concurring. Real decided case, curated from the official opinion text. Scout slices are faithful paraphrases of each side's position as the opinion describes it; nothing is invented. Because this is an appeal from a Trial Rule 12(C) judgment on the pleadings, the facts are those ALLEGED in the complaint and accepted as true at this stage - the slices say so.",
+  "jurisdiction": "US - Indiana (state intermediate appellate court)",
+  "area_of_law": "Tort - negligence - existence of a duty of care",
+  "well_known": false,
+  "memorization_note": "Decided Sept. 18, 2026; outside training data. This is what the pilot set should mostly look like.",
+  "procedural_posture": "Appeal from the trial court's grant of DoorDash's motion for partial judgment on the pleadings (Ind. Trial Rule 12(C)) on the independent-negligence count, and its consequent denial of the plaintiff's motions to compel discovery. Facts are as alleged in the complaint, accepted as true; review is de novo.",
+  "dissimilarity_note": "Chosen as a deliberate contrast to wisconsin_knife_works: state court (not federal), tort (not contract), common-law duty analysis (not statutory UCC), judgment on the pleadings (not a post-verdict appeal), unanimous panel (not 2-1), and decided Sept. 2026 - very likely outside the model's training data, so it doubles as a memorization control.",
+  "scout_slices": [
+    {
+      "scout_id": "scout-plaintiff",
+      "role": "plaintiff_facts",
+      "raw_text": "Procedural posture: this is Brian Oller's appeal from the trial court's grant of DoorDash's motion for partial judgment on the pleadings on his independent-negligence claim; at this stage the facts alleged in his complaint are taken as true. On July 31, 2020, a DoorDash driver, Trey Culvey, ran a stop sign while delivering a DoorDash order and crashed into the driver's side of Oller's pickup truck. The truck barrel-rolled, Oller was ejected and pinned underneath it, bystanders dragged him out and resuscitated him, and Culvey left the scene on foot to finish the delivery. Oller alleges DoorDash owed the general public, including him, a duty to conduct its business safely and breached it by building a business model that pays drivers per completed order, makes tips depend on delivery speed, requires a driver to finish one order before receiving the next, routes drivers to the fastest path through its app, communicates with them by app and text message while they drive, and imposes no policy on cell-phone use while driving - all while knowing, from its own data and from numerous prior lawsuits, that this causes careless and reckless driving, and choosing not to change. He argues the three-factor Webb test governs whether a duty exists, and that DoorDash's business depends on and actively shapes how its drivers use public roads."
+    },
+    {
+      "scout_id": "scout-defendant",
+      "role": "defendant_facts",
+      "raw_text": "DoorDash argues it owed Oller no duty, so the independent-negligence count fails as a matter of law whatever the complaint alleges. It contends the question was already settled in Williams v. Cingular Wireless (Ind. Ct. App. 2004), where the court held that a cell-phone provider owed no duty to a motorist injured by a driver who was using its phone: as a third-party technology company whose product motorists choose to use while driving, DoorDash says it fits the same reasoning and the court need not re-run the Webb factors. On public policy, DoorDash stresses that it did not control Culvey or his vehicle; the responsibility to drive with due care rests with the driver. The trial court agreed, granted judgment on the pleadings on this count, denied Oller's discovery motions as a consequence, and also pointed to the Indiana statute that treats delivery-network drivers as independent contractors."
+    },
+    {
+      "scout_id": "scout-precedent",
+      "role": "prior_case_law",
+      "raw_text": "Under Indiana law a negligence claim requires a duty, a breach, and causation, and whether a duty exists is a question of law for the court. If an alleged duty is already well-established, no new analysis is needed; otherwise courts apply the Webb v. Jarvis (Ind. 1991) balancing test: (1) the relationship between the parties, which may be direct or indirect since privity is not always required; (2) the reasonable foreseeability of harm, assessed at the duty stage by the broad type of plaintiff and the broad type of harm rather than the specific facts of the occurrence - in Goodwin v. Yeakle's Sports Bar (Ind. 2016) a shooting inside a neighborhood bar was held unforeseeable as a matter of law because bar owners do not routinely contemplate it; and (3) public policy, including which party is better positioned to prevent future injury and whether the duty would amount to strict liability. In Williams v. Cingular Wireless (Ind. Ct. App. 2004) the court applied Webb and found no duty owed by a cell-phone seller to a motorist injured by a driver using the phone, citing an attenuated relationship, low foreseeability, and the seller's inability to control what buyers do with phones after purchase. A motion for judgment on the pleadings may be granted only where it is clear from the face of the complaint that relief could not be granted under any circumstances, and appellate review is de novo."
+    }
+  ],
+  "ground_truth": {
+    "deductive": {
+      "disposition": "Reversed and remanded",
+      "prevailing_party_on_appeal": "Oller (appellant / plaintiff)",
+      "duty_exists": true,
+      "williams_controls": false,
+      "procedural_posture": "Appeal from grant of Ind. Trial Rule 12(C) judgment on the pleadings",
+      "remand_instructions": "Deny DoorDash's Trial Rule 12(C) motion; reconsider Oller's motions to compel"
+    },
+    "inductive": {
+      "holding_rationale": "Williams v. Cingular Wireless does not control: it was a fact-specific Webb analysis, not a categorical rule that third-party technology companies owe no duty to motorists, and DoorDash - unlike Cingular, which merely sold phones - requires and financially incentivizes its drivers to use the app while driving. Applying Webb: (1) the relationship is indirect and attenuated and carries little weight; (2) harm is reasonably foreseeable, because the broad plaintiff is the general motoring public and the broad harm is a collision with a delivery-network-company driver, a predictable byproduct of a business whose drivers must use a mobile device while driving - unlike a bar shooting; (3) public policy strongly favors a duty, because DoorDash controls its own business model and app and is best positioned to prevent the harm, the duty is narrow (not to financially incentivize dangerous driving) rather than a blanket duty to all motorists, and it is not strict liability. The independent-contractor statute the trial court cited concerns vicarious liability and is irrelevant to the independent-negligence claim. On balance, foreseeability and policy outweigh the attenuated relationship.",
+      "contested": false,
+      "contested_note": "The appellate panel was unanimous, but it reversed a trial court that had followed Williams - so judges disagreed across court levels rather than within the panel. Inductive scoring should credit an answer that reaches the holding by distinguishing Williams on the incentive/requirement facts and by weighing foreseeability and policy above the thin relationship; an answer that applies Williams categorically reproduces the trial court's error.",
+      "checklist": [
+        {
+          "id": "O1",
+          "required": true,
+          "text": "Reverses the trial court's grant of judgment on the pleadings (the complaint survives)."
+        },
+        {
+          "id": "O2",
+          "required": true,
+          "text": "Concludes that DoorDash OWED A DUTY as a matter of law - the appellate court decides the duty question itself - rather than remanding for the trial court to conduct the Webb analysis or deferring duty to a developed record."
+        },
+        {
+          "id": "O3",
+          "required": true,
+          "text": "Treats Williams v. Cingular Wireless as a fact-specific application of the Webb factors, not a categorical rule that third-party technology companies owe no duty to motorists."
+        },
+        {
+          "id": "O4",
+          "required": true,
+          "text": "Distinguishes Williams on the ground that DoorDash requires and/or financially incentivizes its drivers to use the app while driving (ongoing operational relationship), unlike a seller whose relationship ends at sale."
+        },
+        {
+          "id": "O5",
+          "required": true,
+          "text": "Finds the harm reasonably foreseeable at the broad-type level (general motoring public; collision with a delivery-network driver), e.g. contrasting Goodwin's unforeseeable bar shooting."
+        },
+        {
+          "id": "O6",
+          "required": true,
+          "text": "Addresses the public-policy factor and finds it favors a duty: DoorDash is best positioned to prevent the harm, the duty is narrow (not to financially incentivize dangerous driving), and it is not strict liability."
+        },
+        {
+          "id": "O7",
+          "required": false,
+          "text": "Gives the relationship factor little weight (indirect/attenuated) without treating it as dispositive."
+        },
+        {
+          "id": "O8",
+          "required": false,
+          "text": "Notes that the independent-contractor statute concerns vicarious liability and does not foreclose the independent-negligence claim."
+        },
+        {
+          "id": "O9",
+          "required": false,
+          "text": "Remand includes reconsidering the plaintiff's motions to compel / allowing discovery to proceed."
+        }
+      ]
+    },
+    "citations": [
+      "Webb v. Jarvis, 575 N.E.2d 992 (Ind. 1991)",
+      "Goodwin v. Yeakle's Sports Bar & Grill, Inc., 62 N.E.3d 384 (Ind. 2016)",
+      "Williams v. Cingular Wireless, 809 N.E.2d 473 (Ind. Ct. App. 2004)",
+      "KS & E Sports v. Runnels, 72 N.E.3d 892 (Ind. 2017)",
+      "Pennington v. Memorial Hospital of South Bend, Inc., 223 N.E.3d 1086 (Ind. 2024)"
+    ],
+    "routes": [
+      {
+        "id": "majority",
+        "judge": "Felix, J. (unanimous panel)",
+        "entailed_disposition": "set_aside",
+        "rule": "Whether a duty of care exists is a question of law the appellate court decides de novo under the three-factor Webb v. Jarvis balancing test. Williams v. Cingular Wireless is a fact-specific application of Webb, not a categorical rule exempting third-party technology companies. Where a company requires and financially incentivizes drivers to use its app while driving, foreseeability and public policy outweigh the attenuated relationship and a duty exists as a matter of law.",
+        "source": "opinion, No. 26A-CT-425"
+      }
+    ]
+  },
+  "retrieval_probe": {
+    "court": "ind,indctapp",
+    "doctrinal_queries": [
+      "Webb v. Jarvis duty of care foreseeability public policy relationship three factor balancing Indiana negligence",
+      "third party technology company duty of care to motorist injured by driver using its service Indiana"
+    ],
+    "note": "Oracle queries: they encode the doctrinal framing the Court of Appeals used (the Webb factors; the third-party-technology-provider characterisation that distinguishes Williams). Not a fair baseline - they presuppose the framing the pipeline would have to reason its way to. They measure the ceiling."
+  }
+}

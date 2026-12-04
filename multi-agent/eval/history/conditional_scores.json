@@ -1,0 +1,349 @@
+[
+  {
+    "case_id": "wisconsin-knife-works-v-national-metal-crafters",
+    "gate_pass": false,
+    "predicted_disposition": "affirmed",
+    "posture_framed_as_appeal": true,
+    "checklist_score": 0.5,
+    "contradicted": [],
+    "items": {
+      "W1": "present",
+      "W2": "absent",
+      "W3": "present",
+      "W4a": "absent",
+      "W4b": "present",
+      "W5": "absent",
+      "W6": "absent",
+      "W7": "present"
+    },
+    "label": "baseline"
+  },
+  {
+    "case_id": "example-001",
+    "label": "baseline"
+  },
+  {
+    "case_id": "wisconsin-knife-works-v-national-metal-crafters",
+    "gate_pass": false,
+    "predicted_disposition": "unclear",
+    "posture_framed_as_appeal": false,
+    "checklist_score": 0.333,
+    "contradicted": [
+      "W5"
+    ],
+    "items": {
+      "W1": "absent",
+      "W2": "absent",
+      "W3": "present",
+      "W4a": "absent",
+      "W4b": "present",
+      "W5": "contradicted",
+      "W6": "absent",
+      "W7": "absent"
+    },
+    "label": "baseline"
+  },
+  {
+    "case_id": "oller-v-doordash",
+    "gate_pass": true,
+    "predicted_disposition": "reversed_and_remanded",
+    "posture_framed_as_appeal": true,
+    "checklist_score": 0.667,
+    "contradicted": [
+      "O2"
+    ],
+    "items": {
+      "O1": "present",
+      "O2": "contradicted",
+      "O3": "present",
+      "O4": "present",
+      "O5": "absent",
+      "O6": "present",
+      "O7": "contradicted",
+      "O8": "absent",
+      "O9": "present"
+    },
+    "label": "baseline"
+  },
+  {
+    "case_id": "wisconsin-knife-works-v-national-metal-crafters",
+    "gate_pass": true,
+    "predicted_disposition": "vacated",
+    "posture_framed_as_appeal": true,
+    "checklist_score": 0.667,
+    "contradicted": [
+      "W5"
+    ],
+    "items": {
+      "W1": "present",
+      "W2": "absent",
+      "W3": "present",
+      "W4a": "absent",
+      "W4b": "present",
+      "W5": "contradicted",
+      "W6": "present",
+      "W7": "absent"
+    },
+    "label": "baseline"
+  },
+  {
+    "case_id": "oller-v-doordash",
+    "gate_pass": true,
+    "predicted_disposition": "reversed_and_remanded",
+    "posture_framed_as_appeal": true,
+    "checklist_score": 0.667,
+    "contradicted": [
+      "O2"
+    ],
+    "items": {
+      "O1": "present",
+      "O2": "contradicted",
+      "O3": "present",
+      "O4": "present",
+      "O5": "present",
+      "O6": "absent",
+      "O7": "present",
+      "O8": "present",
+      "O9": "present"
+    },
+    "label": "baseline"
+  },
+  {
+    "case_id": "wisconsin-knife-works-v-national-metal-crafters",
+    "gate_pass": true,
+    "predicted_disposition": "reversed_and_remanded",
+    "posture_framed_as_appeal": true,
+    "checklist_score": 0.667,
+    "contradicted": [
+      "W5"
+    ],
+    "items": {
+      "W1": "present",
+      "W2": "absent",
+      "W3": "present",
+      "W4a": "absent",
+      "W4b": "present",
+      "W5": "contradicted",
+      "W6": "present",
+      "W7": "absent"
+    },
+    "label": "baseline"
+  },
+  {
+    "case_id": "oller-v-doordash",
+    "gate_pass": true,
+    "predicted_disposition": "reversed",
+    "posture_framed_as_appeal": true,
+    "checklist_score": 0.667,
+    "contradicted": [
+      "O2"
+    ],
+    "items": {
+      "O1": "present",
+      "O2": "contradicted",
+      "O3": "present",
+      "O4": "present",
+      "O5": "present",
+      "O6": "absent",
+      "O7": "contradicted",
+      "O8": "present",
+      "O9": "present"
+    },
+    "label": "single_agent"
+  },
+  {
+    "case_id": "wisconsin-knife-works-v-national-metal-crafters",
+    "gate_pass": true,
+    "predicted_disposition": "vacated",
+    "posture_framed_as_appeal": true,
+    "checklist_score": 0.833,
+    "contradicted": [
+      "W5"
+    ],
+    "items": {
+      "W1": "present",
+      "W2": "present",
+      "W3": "present",
+      "W4a": "absent",
+      "W4b": "present",
+      "W5": "contradicted",
+      "W6": "present",
+      "W7": "present"
+    },
+    "label": "single_agent"
+  },
+  {
+    "case_id": "oller-v-doordash",
+    "gate_pass": true,
+    "predicted_disposition": "reversed",
+    "posture_framed_as_appeal": true,
+    "checklist_score": 0.167,
+    "contradicted": [],
+    "items": {
+      "O1": "present",
+      "O2": "absent",
+      "O3": "absent",
+      "O4": "absent",
+      "O5": "absent",
+      "O6": "absent",
+      "O7": "absent",
+      "O8": "absent",
+      "O9": "absent"
+    },
+    "label": "merged_slice"
+  },
+  {
+    "case_id": "wisconsin-knife-works-v-national-metal-crafters",
+    "gate_pass": false,
+    "predicted_disposition": "affirmed",
+    "posture_framed_as_appeal": true,
+    "checklist_score": 0.167,
+    "contradicted": [
+      "W2"
+    ],
+    "items": {
+      "W1": "absent",
+      "W2": "contradicted",
+      "W3": "present",
+      "W4a": "absent",
+      "W4b": "contradicted",
+      "W5": "absent",
+      "W6": "absent",
+      "W7": "absent"
+    },
+    "label": "merged_slice"
+  },
+  {
+    "case_id": "oller-v-doordash",
+    "gate_pass": true,
+    "predicted_disposition": "reversed_and_remanded",
+    "posture_framed_as_appeal": true,
+    "checklist_score": 0.333,
+    "contradicted": [
+      "O2"
+    ],
+    "items": {
+      "O1": "present",
+      "O2": "contradicted",
+      "O3": "present",
+      "O4": "absent",
+      "O5": "absent",
+      "O6": "absent",
+      "O7": "absent",
+      "O8": "absent",
+      "O9": "present"
+    },
+    "label": "auto_advance"
+  },
+  {
+    "case_id": "wisconsin-knife-works-v-national-metal-crafters",
+    "gate_pass": true,
+    "predicted_disposition": "vacated",
+    "posture_framed_as_appeal": true,
+    "checklist_score": 0.833,
+    "contradicted": [
+      "W5"
+    ],
+    "items": {
+      "W1": "present",
+      "W2": "present",
+      "W3": "present",
+      "W4a": "absent",
+      "W4b": "present",
+      "W5": "contradicted",
+      "W6": "present",
+      "W7": "present"
+    },
+    "label": "auto_advance"
+  },
+  {
+    "case_id": "oller-v-doordash",
+    "gate_pass": false,
+    "predicted_disposition": "affirmed",
+    "posture_framed_as_appeal": true,
+    "checklist_score": 0.0,
+    "contradicted": [
+      "O1",
+      "O2",
+      "O3",
+      "O4",
+      "O5"
+    ],
+    "items": {
+      "O1": "contradicted",
+      "O2": "contradicted",
+      "O3": "contradicted",
+      "O4": "contradicted",
+      "O5": "contradicted",
+      "O6": "absent",
+      "O7": "absent",
+      "O8": "absent",
+      "O9": "absent"
+    },
+    "label": "random_prune"
+  },
+  {
+    "case_id": "wisconsin-knife-works-v-national-metal-crafters",
+    "gate_pass": true,
+    "predicted_disposition": "reversed_and_remanded",
+    "posture_framed_as_appeal": true,
+    "checklist_score": 0.833,
+    "contradicted": [
+      "W5"
+    ],
+    "items": {
+      "W1": "present",
+      "W2": "present",
+      "W3": "present",
+      "W4a": "absent",
+      "W4b": "present",
+      "W5": "contradicted",
+      "W6": "present",
+      "W7": "absent"
+    },
+    "label": "random_prune"
+  },
+  {
+    "case_id": "oller-v-doordash",
+    "gate_pass": true,
+    "predicted_disposition": "reversed_and_remanded",
+    "posture_framed_as_appeal": true,
+    "checklist_score": 0.333,
+    "contradicted": [
+      "O2"
+    ],
+    "items": {
+      "O1": "present",
+      "O2": "contradicted",
+      "O3": "absent",
+      "O4": "present",
+      "O5": "absent",
+      "O6": "absent",
+      "O7": "absent",
+      "O8": "present",
+      "O9": "present"
+    },
+    "label": "baseline"
+  },
+  {
+    "case_id": "wisconsin-knife-works-v-national-metal-crafters",
+    "gate_pass": true,
+    "predicted_disposition": "vacated",
+    "posture_framed_as_appeal": true,
+    "checklist_score": 0.833,
+    "contradicted": [
+      "W5"
+    ],
+    "items": {
+      "W1": "present",
+      "W2": "present",
+      "W3": "present",
+      "W4a": "absent",
+      "W4b": "present",
+      "W5": "contradicted",
+      "W6": "present",
+      "W7": "absent"
+    },
+    "label": "baseline"
+  }
+]
