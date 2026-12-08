@@ -204,6 +204,9 @@ def main() -> None:
     ap.add_argument("--data", default="data/legalbench/test.jsonl")
     ap.add_argument("--official-only", action="store_true", help="only rows from LegalBench's own test split")
     ap.add_argument("--limit", type=int, default=None)
+    ap.add_argument("--task", default=None, help="restrict to one task, e.g. hearsay")
+    ap.add_argument("--prompt-variant", default="base", choices=["base", "definition"],
+                    help="definition: prepend the rule's text (diagnostic; not comparable to base arms)")
     ap.add_argument("--backend", choices=["anthropic", "hf"], default="anthropic")
     ap.add_argument("--model", default=None, help="hf: base model id or path")
     ap.add_argument("--adapter", default=None, help="hf: LoRA adapter dir to merge onto --model (a trained checkpoint)")
@@ -216,7 +219,13 @@ def main() -> None:
     a = ap.parse_args()
 
     rows = load(a.data, a.limit, a.official_only)
-    print(f"arm={a.arm}  n={len(rows)}  tasks={dict(Counter(r['task'] for r in rows))}")
+    if a.task:
+        rows = [r for r in rows if r["task"] == a.task]
+    global build_prompt
+    if a.prompt_variant != "base":
+        _bp = build_prompt
+        build_prompt = lambda inst, _v=a.prompt_variant: _bp(inst, variant=_v)
+    print(f"arm={a.arm}  n={len(rows)}  tasks={dict(Counter(r['task'] for r in rows))}  prompt={a.prompt_variant}")
 
     if a.rescore:
         prev = json.loads((OUT_DIR / f"{a.rescore}.json").read_text())["records"]

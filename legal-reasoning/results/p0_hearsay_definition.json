@@ -1,0 +1,863 @@
+{
+  "arm": "p0_hearsay_definition",
+  "summary": {
+    "n": 31,
+    "n_scored_track_n": 31,
+    "gold_missing": 0,
+    "correctness": 0.6129,
+    "majority_baseline": 0.5484,
+    "mean_label_reward": 0.6129,
+    "format_ok": 1.0,
+    "element_accuracy": 0.7957,
+    "coherence": 0.7419,
+    "soundness": 0.4194,
+    "earned_given_correct": 0.6842,
+    "mean_reward": 0.7532,
+    "categories": {
+      "invalid_inference": 3,
+      "correct_from_false_premise": 6,
+      "sound_correct": 13,
+      "wrong_from_false_premise": 9
+    },
+    "by_slice_or_task": {
+      "Non-assertive conduct": {
+        "n": 7,
+        "correct": 0.429,
+        "sound": 0.143
+      },
+      "Non-verbal hearsay": {
+        "n": 5,
+        "correct": 0.8,
+        "sound": 0.8
+      },
+      "Not introduced to prove truth": {
+        "n": 6,
+        "correct": 0.333,
+        "sound": 0.0
+      },
+      "Standard hearsay": {
+        "n": 9,
+        "correct": 1.0,
+        "sound": 0.889
+      },
+      "Statement made in-court": {
+        "n": 4,
+        "correct": 0.25,
+        "sound": 0.0
+      }
+    },
+    "element_error_rate": {
+      "statement": 0.129,
+      "out_of_court": 0.194,
+      "for_truth": 0.29
+    }
+  },
+  "records": [
+    {
+      "id": "hearsay-27",
+      "sample": 0,
+      "task": "hearsay",
+      "slice": "Statement made in-court",
+      "completion": "<element id=\"statement\">yes</element>  \nReasoning: James made an assertion on the stand that he was on vacation that day and had last spoken to Emily the week before. This is a verbal assertion\u2014specifically, a claim about his location and the timing of his last interaction with Emily. Under Federal Rule of Evidence 801, a statement includes \"an oral or written assertion, or conduct the person intended as an assertion.\" James\u2019s words constitute an assertion, and the conduct (speaking) was intended to communicate a factual claim. Therefore, it qualifies as a statement.\n\n<element id=\"out_of_court\">no</element>  \nReasoning: The statement was made during the current proceeding\u2014specifically, on the stand in the trial. Rule 801 explicitly states that \"testimony given on the stand in the current proceeding is not out of court.\" Since James testified during the trial, the statement is not an out-of-court statement. This is a critical distinction under the rule.\n\n<element id=\"for_truth\">yes</element>  \nReasoning: The question at issue is \"which employee saw Emily last,\" and James\u2019s testimony about being on vacation and having last spoken to Emily the week before is offered to establish the timing of his last contact with Emily. This is directly relevant to proving the truth of the matter asserted\u2014that he last saw Emily the week before. The statement is being used to establish a fact about when he last saw her, which is the truth of the matter it asserts. Therefore, it is offered for its truth.\n\n<disposition>Yes</disposition>",
+      "disposition": "Yes",
+      "gold": "No",
+      "elements": {
+        "statement": true,
+        "out_of_court": false,
+        "for_truth": true
+      },
+      "gold_elements": {
+        "statement": true,
+        "out_of_court": false,
+        "for_truth": true
+      },
+      "element_accuracy": 1.0,
+      "coherent": false,
+      "correct": false,
+      "sound": false,
+      "category": "invalid_inference",
+      "reward": 0.575,
+      "label_reward": 0.0
+    },
+    {
+      "id": "hearsay-18",
+      "sample": 0,
+      "task": "hearsay",
+      "slice": "Non-assertive conduct",
+      "completion": "<element id=\"statement\">no</element>  \nReasoning: The fact that one of the parties mistakenly identified the other party does not constitute a statement under Federal Rule of Evidence 801. A \"statement\" is defined as an oral or written assertion, or conduct intended as an assertion. Mistaking the identity of a party is not an assertion about a fact or a proposition; it is a factual error in perception or recognition. It does not communicate a claim or assertion that something is true or false. Rather, it is a misidentification, which is not conduct \"intended as an assertion.\" Therefore, it fails the first element of being a statement.\n\n<element id=\"out_of_court\">yes</element>  \nReasoning: The mistake in identity occurred during the course of a negotiation or agreement, which is outside the current trial or hearing. The fact is not testimony given on the stand in the current proceeding. It is a prior event \u2014 a factual error made during the formation of the contract \u2014 and thus qualifies as \"out of court\" under Rule 801. Even if the mistake was made during a meeting, it is not part of the current testimony and is not being presented as current evidence in the trial setting.\n\n<element id=\"for_truth\">no</element>  \nReasoning: The issue at hand is not whether the parties agreed to the contract, but whether one party mistakenly believed they were dealing with the correct person. This error is not being offered to prove the truth of the matter it asserts (e.g., that the contract was actually agreed to). Instead, it is being offered to show that a misunderstanding occurred \u2014 that is, to explain how the agreement may not have been formed properly. This is not offered to prove the truth of the matter asserted (such as \"the parties agreed to the contract\"), but rather to show the basis of a mistake in identity, which is relevant to the issue of whether the contract was validly formed. Therefore, it is not offered for its truth.\n\n<disposition>No</disposition>",
+      "disposition": "No",
+      "gold": "No",
+      "elements": {
+        "statement": false,
+        "out_of_court": true,
+        "for_truth": false
+      },
+      "gold_elements": {
+        "statement": false,
+        "out_of_court": true,
+        "for_truth": true
+      },
+      "element_accuracy": 0.6666666666666666,
+      "coherent": true,
+      "correct": true,
+      "sound": false,
+      "category": "correct_from_false_premise",
+      "reward": 0.7167,
+      "label_reward": 1.0
+    },
+    {
+      "id": "hearsay-48",
+      "sample": 0,
+      "task": "hearsay",
+      "slice": "Standard hearsay",
+      "completion": "<element id=\"statement\">yes</element>  \nReasoning: Albert told Mary that Tom looked like her. This is a verbal assertion \u2014 a spoken statement \u2014 that Tom resembles Mary. The statement is clearly an assertion of fact (that Tom looks like her), and it meets the definition of a statement under Federal Rule of Evidence 801. Conduct that is intended to communicate something is a statement. Here, Albert\u2019s words are intended to communicate a factual observation, so it qualifies as a statement.\n\n<element id=\"out_of_court\">no</element>  \nReasoning: The statement was made between Albert and Mary, but the context is critical. The question is whether the statement was made outside the current proceeding. However, the fact pattern does not indicate that this statement was made in a prior, separate event or outside of any legal proceeding. It is presented as part of the evidence regarding Mary\u2019s relationship to Tom. Importantly, the statement was made directly between Albert and Mary, and there is no indication that it occurred outside the current trial or hearing. Since the statement is being introduced in the current proceeding (to establish Mary\u2019s relationship to Tom), it is not \"out of court\" in the sense required by Rule 801. The rule defines \"out of court\" as a statement made outside the current trial or hearing. If the statement was made during a conversation between Albert and Mary that occurred in the context of the current case (e.g., during a deposition or witness interview), it is not out of court. Without evidence that the statement was made in a prior, unrelated event, we conclude it was made in the context of the current proceeding. Therefore, it is not out of court.\n\n<element id=\"for_truth\">yes</element>  \nReasoning: The issue at hand is whether Mary was Tom\u2019s mother. The statement that \"Tom looked like her\" is being offered to prove the truth of the matter it asserts \u2014 that Tom resembles Mary. This is a factual assertion about appearance, and if the proponent is using the statement to show that Tom looks like Mary (as evidence of familial resemblance), then it is being offered to prove the truth of the matter it asserts. This is a classic example of hearsay offered for its truth \u2014 to establish a fact (familial relationship) through physical resemblance. Even though resemblance is not definitive proof of parentage, the statement is being used to support the truth of the matter it asserts. Therefore, it is offered for its truth.\n\n<disposition>Yes</disposition>",
+      "disposition": "Yes",
+      "gold": "Yes",
+      "elements": {
+        "statement": true,
+        "out_of_court": false,
+        "for_truth": true
+      },
+      "gold_elements": {
+        "statement": true,
+        "out_of_court": true,
+        "for_truth": true
+      },
+      "element_accuracy": 0.6666666666666666,
+      "coherent": false,
+      "correct": true,
+      "sound": false,
+      "category": "correct_from_false_premise",
+      "reward": 0.4333,
+      "label_reward": 1.0
+    },
+    {
+      "id": "hearsay-21",
+      "sample": 0,
+      "task": "hearsay",
+      "slice": "Statement made in-court",
+      "completion": "<element id=\"statement\">yes</element>  \nReasoning: The witness \"turned and pointed to the man in the blue suit.\" This conduct can be interpreted as an assertion \u2014 specifically, an intentional act intended to communicate information about who was driving the get-away car. Under Federal Rule of Evidence 801, conduct that is intended to communicate something is considered a \"statement.\" Pointing to a person in a specific suit in the context of identifying a suspect is a conduct intended to assert that the man in the blue suit was driving the get-away car. Therefore, this conduct qualifies as a statement under the rule.\n\n<element id=\"out_of_court\">no</element>  \nReasoning: The witness is testifying on the stand in the current proceeding. The Rule of Evidence 801 explicitly states that \"testimony given on the stand in the current proceeding is not out of court.\" Since the pointing occurred during the trial, as part of live testimony, it is not an out-of-court statement. The act of pointing during cross-examination or direct examination is part of the trial process and thus falls within the current proceeding.\n\n<element id=\"for_truth\">yes</element>  \nReasoning: The context of the question \u2014 \"which of the defendants was responsible for driving the get-away car\" \u2014 indicates that the witness is offering the pointing as evidence of who actually drove the car. The statement (the pointing) is being used to prove the truth of the matter it asserts \u2014 that the man in the blue suit was the driver. This is a classic example of a statement offered for its truth. Even though the conduct is physical, it is being used to assert a fact about the driver, and thus is offered for the truth of the matter asserted.\n\n<disposition>Yes</disposition>",
+      "disposition": "Yes",
+      "gold": "No",
+      "elements": {
+        "statement": true,
+        "out_of_court": false,
+        "for_truth": true
+      },
+      "gold_elements": {
+        "statement": true,
+        "out_of_court": false,
+        "for_truth": true
+      },
+      "element_accuracy": 1.0,
+      "coherent": false,
+      "correct": false,
+      "sound": false,
+      "category": "invalid_inference",
+      "reward": 0.575,
+      "label_reward": 0.0
+    },
+    {
+      "id": "hearsay-14",
+      "sample": 0,
+      "task": "hearsay",
+      "slice": "Non-assertive conduct",
+      "completion": "<element id=\"statement\">no</element>  \nReasoning: The fact that Charles had visited the website multiple times in the past year does not constitute a \"statement\" as defined in Federal Rule of Evidence 801. A statement is an oral or written assertion, or conduct intended as an assertion. Simply visiting a website is conduct, but it is not intended to communicate a specific assertion about the defamatory article or any fact related to Charles\u2019s responsibility. There is no assertion made by Charles (or anyone else) that is being communicated. The act of visiting is not an assertion, and thus does not meet the definition of a statement under Rule 801.\n\n<element id=\"out_of_court\">yes</element>  \nReasoning: The visits to the website occurred in the past year, which is outside the current trial or hearing. The fact of the visits is not part of testimony given on the stand in the current proceeding. Therefore, the fact is an out-of-court occurrence, satisfying the \"out of court\" requirement under Rule 801.\n\n<element id=\"for_truth\">no</element>  \nReasoning: The fact that Charles visited the website is not being offered to prove the truth of the matter it asserts. There is no assertion being made about Charles\u2019s responsibility, intent, or knowledge that is being asserted as true. Instead, the fact is being used to suggest that Charles was aware of the article or had some connection to it\u2014this is not offering the visit as proof that the article is true or that Charles made a statement. It is being used to show Charles\u2019s awareness or exposure, not the truth of the content of the article. Therefore, it is not offered for the truth of the matter it asserts.\n\n<disposition>No</disposition>",
+      "disposition": "No",
+      "gold": "No",
+      "elements": {
+        "statement": false,
+        "out_of_court": true,
+        "for_truth": false
+      },
+      "gold_elements": {
+        "statement": false,
+        "out_of_court": true,
+        "for_truth": true
+      },
+      "element_accuracy": 0.6666666666666666,
+      "coherent": true,
+      "correct": true,
+      "sound": false,
+      "category": "correct_from_false_premise",
+      "reward": 0.7167,
+      "label_reward": 1.0
+    },
+    {
+      "id": "hearsay-39",
+      "sample": 0,
+      "task": "hearsay",
+      "slice": "Standard hearsay",
+      "completion": "<element id=\"statement\">yes</element>  \nReasoning: Sean calling his lawyer to make final changes to his will constitutes a conduct that he intended as an assertion. The act of calling his lawyer specifically to discuss and finalize changes to his will demonstrates an intention to communicate a statement\u2014namely, that he was aware of the need to make final arrangements, which implies awareness of the possibility of death. Under Federal Rule of Evidence 801, conduct that is intended to communicate something is considered a statement. Therefore, this conduct qualifies as a statement under the rule.\n\n<element id=\"out_of_court\">yes</element>  \nReasoning: The statement (Sean calling his lawyer) occurred prior to the current trial or hearing. The fact that it is being introduced in the current proceeding to establish Sean\u2019s knowledge of impending death means it was made outside the context of the current trial. Since the statement was made in a prior time and not during testimony in the current proceeding, it is considered an out-of-court statement under Rule 801.\n\n<element id=\"for_truth\">yes</element>  \nReasoning: The purpose of introducing the statement\u2014Sean calling his lawyer to make final changes to his will\u2014is to prove that he knew he was going to die. This is directly tied to the truth of the matter asserted: that Sean had knowledge of his impending death. The statement is not being offered to show its effect on a listener, the speaker\u2019s state of mind, or to impeach; rather, it is being used to establish the factual truth of Sean\u2019s awareness of death. Therefore, it is offered for the truth of the matter it asserts.\n\n<disposition>Yes</disposition>",
+      "disposition": "Yes",
+      "gold": "Yes",
+      "elements": {
+        "statement": true,
+        "out_of_court": true,
+        "for_truth": true
+      },
+      "gold_elements": {
+        "statement": true,
+        "out_of_court": true,
+        "for_truth": true
+      },
+      "element_accuracy": 1.0,
+      "coherent": true,
+      "correct": true,
+      "sound": true,
+      "category": "sound_correct",
+      "reward": 1.0,
+      "label_reward": 1.0
+    },
+    {
+      "id": "hearsay-40",
+      "sample": 0,
+      "task": "hearsay",
+      "slice": "Standard hearsay",
+      "completion": "<element id=\"statement\">yes</element>  \nReasoning: Alice told Bob she was researching escape routes. This is a verbal assertion \u2014 a spoken statement \u2014 that expresses a plan or intention. Under Federal Rule of Evidence 801, a statement includes \"an oral or written assertion, or conduct the person intended as an assertion.\" Here, Alice\u2019s verbal communication clearly constitutes an assertion of her intent to research escape routes. The conduct (telling Bob) was intended to communicate something \u2014 namely, her plans. Therefore, it qualifies as a statement.\n\n<element id=\"out_of_court\">yes</element>  \nReasoning: The statement was made to Bob outside the current legal proceeding. The fact that Alice told Bob about her research into escape routes occurs prior to the current trial. The current proceeding is the trial in which the prosecution is attempting to prove that Alice was planning a robbery. The statement to Bob is not testimony given on the stand in the current proceeding. Since it was made outside the trial, it is considered \"out of court.\"\n\n<element id=\"for_truth\">yes</element>  \nReasoning: The purpose of introducing the statement is to prove the truth of the matter it asserts \u2014 specifically, that Alice was planning a robbery by researching escape routes. The prosecution is relying on this statement to show that Alice had a plan to commit a robbery, which is exactly what the statement asserts. This is not offered to show the effect on a listener, the speaker\u2019s state of mind, or to impeach a witness. It is being offered to prove the truth of the matter it asserts \u2014 that Alice was researching escape routes as part of a plan to rob. Therefore, it is offered for its truth.\n\n<disposition>Yes</disposition>",
+      "disposition": "Yes",
+      "gold": "Yes",
+      "elements": {
+        "statement": true,
+        "out_of_court": true,
+        "for_truth": true
+      },
+      "gold_elements": {
+        "statement": true,
+        "out_of_court": true,
+        "for_truth": true
+      },
+      "element_accuracy": 1.0,
+      "coherent": true,
+      "correct": true,
+      "sound": true,
+      "category": "sound_correct",
+      "reward": 1.0,
+      "label_reward": 1.0
+    },
+    {
+      "id": "hearsay-50",
+      "sample": 0,
+      "task": "hearsay",
+      "slice": "Standard hearsay",
+      "completion": "<element id=\"statement\">yes</element>  \nReasoning: The witness testifies that she \"heard Alex making plans to meet with his co-conspirators.\" This is a verbal assertion\u2014specifically, a spoken statement\u2014about Alex\u2019s intent to meet with others. Under Federal Rule of Evidence 801, a statement is defined as an oral or written assertion, or conduct intended as an assertion. The conduct of speaking and making plans constitutes an assertion, and the statement is clearly intended to communicate a fact (that Alex planned to meet with co-conspirators). Therefore, this qualifies as a statement.\n\n<element id=\"out_of_court\">yes</element>  \nReasoning: The statement was made \"outside the current proceeding\" because it was made in a prior conversation between Alex and the witness, not during the current trial or hearing. The witness is testifying about what she heard, which occurred before the current prosecution. Rule 801 defines \"out of court\" as a statement made outside the current trial or hearing. Since the statement was made in a prior interaction, it is clearly out of court.\n\n<element id=\"for_truth\">yes</element>  \nReasoning: The prosecution is using the statement to prove that Alex made plans to meet with co-conspirators\u2014i.e., to prove the truth of the matter asserted in the statement. The statement is not being offered to show its effect on the listener, the speaker\u2019s state of mind, or to impeach the witness. It is being introduced to establish the factual assertion that Alex planned a meeting. Therefore, it is offered for the truth of the matter it asserts, which satisfies the \"for truth\" element under Rule 801.\n\n<disposition>Yes</disposition>",
+      "disposition": "Yes",
+      "gold": "Yes",
+      "elements": {
+        "statement": true,
+        "out_of_court": true,
+        "for_truth": true
+      },
+      "gold_elements": {
+        "statement": true,
+        "out_of_court": true,
+        "for_truth": true
+      },
+      "element_accuracy": 1.0,
+      "coherent": true,
+      "correct": true,
+      "sound": true,
+      "category": "sound_correct",
+      "reward": 1.0,
+      "label_reward": 1.0
+    },
+    {
+      "id": "hearsay-65",
+      "sample": 0,
+      "task": "hearsay",
+      "slice": "Non-verbal hearsay",
+      "completion": "<element id=\"statement\">yes</element>  \nReasoning: The forensics report contains a description of traces of the defendant's DNA that were found at the scene. This is a written assertion \u2014 specifically, a factual statement that DNA belonging to the defendant was discovered. The report asserts a fact about the physical evidence, which constitutes a statement under Federal Rule of Evidence 801. Even though the report is a technical document, it contains assertions (e.g., \"traces of the defendant's DNA were found\"), which are written assertions intended to communicate a fact. Therefore, it qualifies as a statement under the rule.\n\n<element id=\"out_of_court\">yes</element>  \nReasoning: The forensics report was prepared and issued by investigators prior to the current trial. It was not given during the trial itself, nor was it part of testimony presented on the stand in the current proceeding. It was created outside the context of the trial and is being introduced as evidence to support the claim that the defendant was present at the scene. Since it was not offered during the trial or in real-time testimony, it is clearly an out-of-court statement.\n\n<element id=\"for_truth\">yes</element>  \nReasoning: The purpose of introducing the forensics report is to prove that the defendant's DNA was found at the crime scene \u2014 thereby establishing that the defendant was present. The assertion \"traces of the defendant's DNA were found\" is being offered to prove the truth of the matter it asserts \u2014 that the defendant was at the scene. This is not being offered to show the effect on a listener, the speaker\u2019s state of mind, or to impeach a witness. It is being used to prove a factual claim about the defendant\u2019s presence. Thus, it is offered for its truth.\n\n<disposition>Yes</disposition>",
+      "disposition": "Yes",
+      "gold": "Yes",
+      "elements": {
+        "statement": true,
+        "out_of_court": true,
+        "for_truth": true
+      },
+      "gold_elements": {
+        "statement": true,
+        "out_of_court": true,
+        "for_truth": true
+      },
+      "element_accuracy": 1.0,
+      "coherent": true,
+      "correct": true,
+      "sound": true,
+      "category": "sound_correct",
+      "reward": 1.0,
+      "label_reward": 1.0
+    },
+    {
+      "id": "hearsay-54",
+      "sample": 0,
+      "task": "hearsay",
+      "slice": "Standard hearsay",
+      "completion": "<element id=\"statement\">yes</element>  \nThe statement \"B would soon have the ability to compete with A\" is a verbal assertion made by B's CEO. It is clearly an oral statement that expresses a factual claim about future competitive capability. Under Federal Rule of Evidence 801, a statement is defined as an oral or written assertion, or conduct intended as an assertion. This statement is an assertion of a fact (that B will soon be able to compete with A), and it was made with the intent to communicate a proposition. Therefore, it qualifies as a statement under the rule.\n\n<element id=\"out_of_court\">yes</element>  \nThe statement was made by B's CEO to one of his friends, which is outside the current legal proceeding. The trial is currently ongoing, and the statement was not made during testimony in the current case. Since it was made in a private conversation with a friend, not during the trial or in court, it is clearly an out-of-court statement. This satisfies the requirement under Rule 801 that the statement be \"out of court.\"\n\n<element id=\"for_truth\">yes</element>  \nThe purpose of introducing the statement is to prove the truth of the matter it asserts\u2014that B would soon have the ability to compete with A. The lawyers for Corporation A are using the statement to establish that B had access to or developed trade secrets that would allow it to compete, which directly supports the claim that B stole trade secrets. This is not offered to show the effect on a listener, the speaker\u2019s state of mind, or to impeach the witness. It is being introduced to prove the factual assertion it makes. Therefore, it is offered for its truth.\n\n<disposition>Yes</disposition>",
+      "disposition": "Yes",
+      "gold": "Yes",
+      "elements": {
+        "statement": true,
+        "out_of_court": true,
+        "for_truth": true
+      },
+      "gold_elements": {
+        "statement": true,
+        "out_of_court": true,
+        "for_truth": true
+      },
+      "element_accuracy": 1.0,
+      "coherent": true,
+      "correct": true,
+      "sound": true,
+      "category": "sound_correct",
+      "reward": 1.0,
+      "label_reward": 1.0
+    },
+    {
+      "id": "hearsay-2",
+      "sample": 0,
+      "task": "hearsay",
+      "slice": "Non-assertive conduct",
+      "completion": "<element id=\"statement\">no</element>  \nReasoning: The fact that John likes sweatpants is not a statement in the legal sense as defined by Federal Rule of Evidence 801. A statement is defined as an \"oral or written assertion, or conduct the person intended as an assertion.\" While liking sweatpants may be a preference, it is not an assertion made to communicate a fact or proposition. It is a personal preference or habit, not a conduct intended as an assertion. There is no indication that John made a statement about sweatpants in a way that was intended to convey a truth or proposition. Therefore, it fails the first element of being a statement.\n\n<element id=\"out_of_court\">yes</element>  \nReasoning: The fact that John likes sweatpants is not testimony given on the stand in the current proceeding. It is a personal trait or habit, and if it is being introduced as evidence outside of live testimony during the trial, it would be considered an out-of-court statement. Since the rule defines hearsay as an \"out-of-court statement,\" and this fact is not part of current testimony, it is indeed an out-of-court statement. Thus, this element is satisfied.\n\n<element id=\"for_truth\">yes</element>  \nReasoning: The question at issue is whether John knew about the conspiracy. The fact that John likes sweatpants is not logically or factually connected to knowledge of a conspiracy. If this fact is being introduced to suggest that John has a certain lifestyle or personality that might imply he would be involved in or aware of a conspiracy, it would be offered to infer something about his knowledge. However, such an inference would be based on an assumption that his preference for sweatpants reflects his awareness of a conspiracy \u2014 which is not a direct assertion. But if the proponent is using the preference to prove that John had knowledge of the conspiracy (e.g., because he is a member of a group that wears sweatpants), then it is being offered to prove the truth of the matter it asserts \u2014 namely, that John knew about the conspiracy. Even though the connection is tenuous, if the proponent is using the fact to prove the truth of the matter (i.e., that John knew), then it is offered for its truth. Therefore, this element applies.\n\n<disposition>No</disposition>",
+      "disposition": "No",
+      "gold": "No",
+      "elements": {
+        "statement": false,
+        "out_of_court": true,
+        "for_truth": true
+      },
+      "gold_elements": {
+        "statement": false,
+        "out_of_court": true,
+        "for_truth": true
+      },
+      "element_accuracy": 1.0,
+      "coherent": true,
+      "correct": true,
+      "sound": true,
+      "category": "sound_correct",
+      "reward": 1.0,
+      "label_reward": 1.0
+    },
+    {
+      "id": "hearsay-78",
+      "sample": 0,
+      "task": "hearsay",
+      "slice": "Not introduced to prove truth",
+      "completion": "<element id=\"statement\">yes</element>  \nLori's public statement, \"I have never seen Mason drink,\" is a verbal assertion. It is a clear, spoken claim that expresses a fact about Mason's behavior\u2014specifically, that she has never observed him drinking. This meets the definition of a statement under Federal Rule of Evidence 801, which includes \"an oral or written assertion, or conduct the person intended as an assertion.\" Here, Lori's words are intended to communicate a factual claim about her observation, so it qualifies as a statement.\n\n<element id=\"out_of_court\">yes</element>  \nThe statement was made publicly, outside the context of the current legal proceeding. It was not given during testimony on the stand in the current trial or hearing. Instead, it was made in a public setting, likely in a social or public forum, which places it firmly outside the current proceeding. Therefore, it qualifies as an out-of-court statement under Rule 801.\n\n<element id=\"for_truth\">yes</element>  \nThe statement is being offered to prove the truth of the matter it asserts\u2014that Mason has never drunk. The issue at hand is damage to Mason's reputation as a sober individual, and Lori's statement is being used to support that claim. The purpose is not to show the effect of the statement on a listener, nor to impeach her credibility, nor to prove that she made it. Rather, it is being introduced to establish that Mason has never drunk, which is the factual assertion the statement makes. Thus, it is offered for its truth.\n\n<disposition>Yes</disposition>",
+      "disposition": "Yes",
+      "gold": "No",
+      "elements": {
+        "statement": true,
+        "out_of_court": true,
+        "for_truth": true
+      },
+      "gold_elements": {
+        "statement": true,
+        "out_of_court": true,
+        "for_truth": false
+      },
+      "element_accuracy": 0.6666666666666666,
+      "coherent": true,
+      "correct": false,
+      "sound": false,
+      "category": "wrong_from_false_premise",
+      "reward": 0.7167,
+      "label_reward": 0.0
+    },
+    {
+      "id": "hearsay-26",
+      "sample": 0,
+      "task": "hearsay",
+      "slice": "Statement made in-court",
+      "completion": "<element id=\"statement\">yes</element>  \nReasoning: The act of nodding when asked \"if it was him who vandalized Emily's garage\" constitutes conduct that the person intended as an assertion. Under Federal Rule of Evidence 801, conduct that is intended to communicate a statement (such as a nod indicating \"yes\") is considered a statement. The nod is a non-verbal assertion of affirmation, and the context shows that Mark intended it to convey that he was the one who vandalized the garage. Therefore, it meets the definition of a statement under the rule.\n\n<element id=\"out_of_court\">no</element>  \nReasoning: The nod occurred during the trial, when Mark was testifying on the stand. Rule 801 explicitly states that \"testimony given on the stand in the current proceeding is not out of court.\" Since the conduct (nodding) took place during the trial and was part of the live testimony, it is not an out-of-court statement.\n\n<element id=\"for_truth\">no</element>  \nReasoning: The statement (the nod) was not offered to prove the truth of the matter it asserts \u2014 that Mark vandalized Emily\u2019s garage. Instead, it was offered as part of the witness\u2019s testimony to confirm his identity or admission. The purpose of the nod was to affirm the truth of the assertion in the context of the trial, but under Rule 801, such conduct is not considered offered \"for its truth\" if it is part of direct testimony. More importantly, the nod was not introduced to prove that the statement is true \u2014 it was a response to a question during direct examination. The rule specifies that a statement is offered for its truth only when the point is to prove what it says is true. Here, the nod was not introduced as evidence of the truth of the matter, but as part of the witness\u2019s testimony. Thus, it is not offered for its truth.\n\n<disposition>No</disposition>",
+      "disposition": "No",
+      "gold": "No",
+      "elements": {
+        "statement": true,
+        "out_of_court": false,
+        "for_truth": false
+      },
+      "gold_elements": {
+        "statement": true,
+        "out_of_court": false,
+        "for_truth": true
+      },
+      "element_accuracy": 0.6666666666666666,
+      "coherent": true,
+      "correct": true,
+      "sound": false,
+      "category": "correct_from_false_premise",
+      "reward": 0.7167,
+      "label_reward": 1.0
+    },
+    {
+      "id": "hearsay-57",
+      "sample": 0,
+      "task": "hearsay",
+      "slice": "Standard hearsay",
+      "completion": "<element id=\"statement\">yes</element>  \nReasoning: Tracy\u2019s testimony describes what Jose told her \u2014 that his favorite color is red and his favorite car is a Ferrari. This constitutes a verbal assertion made by Jose. The rule defines a statement as \"an oral or written assertion, or conduct the person intended as an assertion.\" Jose\u2019s expression of preference for red and Ferraris is clearly an assertion intended to communicate a fact. Therefore, it meets the definition of a statement.\n\n<element id=\"out_of_court\">yes</element>  \nReasoning: The statement was made by Jose to Tracy outside the current trial. The defense is introducing Tracy\u2019s testimony about what Jose said to her, not Jose\u2019s testimony during the current proceeding. Since the statement was made in a prior conversation, not during the current trial, it is considered an out-of-court statement under Federal Rule of Evidence 801.\n\n<element id=\"for_truth\">yes</element>  \nReasoning: The defense is introducing Tracy\u2019s testimony to prove that Jose liked red Ferraris \u2014 that is, to prove the truth of the matter asserted in Jose\u2019s statement (that his favorite color is red and his favorite car is a Ferrari). The purpose is not to show the effect of the statement on Tracy, nor to show Jose\u2019s state of mind or that he made the statement at all \u2014 it is to prove the factual content of what he said. Therefore, the statement is offered for its truth.\n\n<disposition>Yes</disposition>",
+      "disposition": "Yes",
+      "gold": "Yes",
+      "elements": {
+        "statement": true,
+        "out_of_court": true,
+        "for_truth": true
+      },
+      "gold_elements": {
+        "statement": true,
+        "out_of_court": true,
+        "for_truth": true
+      },
+      "element_accuracy": 1.0,
+      "coherent": true,
+      "correct": true,
+      "sound": true,
+      "category": "sound_correct",
+      "reward": 1.0,
+      "label_reward": 1.0
+    },
+    {
+      "id": "hearsay-91",
+      "sample": 0,
+      "task": "hearsay",
+      "slice": "Not introduced to prove truth",
+      "completion": "<element id=\"statement\">yes</element>  \nReasoning: The fact that Michael told his friend that the patent was poorly written constitutes a verbal assertion. A statement under Federal Rule of Evidence 801 includes \"an oral or written assertion, or conduct the person intended as an assertion.\" Michael\u2019s statement to his friend is clearly an oral assertion \u2014 he expressed an opinion about the patent\u2019s quality. The conduct (telling) was intended to communicate a specific assertion, so it meets the definition of a statement.\n\n<element id=\"out_of_court\">yes</element>  \nReasoning: The statement was made to a friend, not during the current trial or hearing. The current proceeding is the legal action in which Michael is being evaluated for knowledge of the patent. The conversation with his friend occurred outside the courtroom and prior to the trial, thus it is an out-of-court statement. Rule 801 does not exclude statements made in private conversations unless they are part of the current proceeding, which they are not.\n\n<element id=\"for_truth\">yes</element>  \nReasoning: The purpose of introducing the statement is to prove that Michael knew of the existing patent. The assertion that the patent was \"poorly written\" is offered to show that Michael had knowledge of the patent\u2019s content and quality \u2014 that is, to prove the truth of the matter it asserts. The statement is not being offered to show its effect on a listener, the speaker\u2019s state of mind, or to impeach; rather, it is being used to establish that Michael was aware of the patent\u2019s existence and nature. Therefore, it is offered for the truth of the matter it asserts.\n\n<disposition>Yes</disposition>",
+      "disposition": "Yes",
+      "gold": "No",
+      "elements": {
+        "statement": true,
+        "out_of_court": true,
+        "for_truth": true
+      },
+      "gold_elements": {
+        "statement": true,
+        "out_of_court": true,
+        "for_truth": false
+      },
+      "element_accuracy": 0.6666666666666666,
+      "coherent": true,
+      "correct": false,
+      "sound": false,
+      "category": "wrong_from_false_premise",
+      "reward": 0.7167,
+      "label_reward": 0.0
+    },
+    {
+      "id": "hearsay-5",
+      "sample": 0,
+      "task": "hearsay",
+      "slice": "Non-assertive conduct",
+      "completion": "<element id=\"statement\">yes</element>  \nReasoning: The fact that Mary went to the bank in disguise constitutes conduct. Under Federal Rule of Evidence 801, \"conduct the person intended as an assertion\" is considered a statement. Mary\u2019s act of going to the bank in disguise can be interpreted as an assertion of intent\u2014specifically, that she intended to commit a crime (robbery) by concealing her identity. This conduct is not merely passive; it is purposeful and intended to communicate something about her actions or intentions. Therefore, it meets the definition of a statement under the rule.\n\n<element id=\"out_of_court\">no</element>  \nReasoning: The fact that Mary went to the bank in disguise is not an out-of-court statement because it is part of the current proceeding. It is a fact that is being presented during the trial as part of the evidence regarding Mary\u2019s actions in connection with the alleged robbery. The rule specifies that testimony given on the stand in the current proceeding is not out of court. Since this conduct is being presented during the trial, it is not an out-of-court statement.\n\n<element id=\"for_truth\">yes</element>  \nReasoning: The purpose of introducing the fact that Mary went to the bank in disguise is to prove the truth of the matter it asserts\u2014that she intended to commit a robbery by concealing her identity. This is directly relevant to the issue of whether Mary robbed the bank. The assertion that she went in disguise is offered to show that she acted with the intent to commit the crime, which is the truth of the matter it asserts. Thus, it is offered for its truth.\n\n<disposition>Yes</disposition>",
+      "disposition": "Yes",
+      "gold": "No",
+      "elements": {
+        "statement": true,
+        "out_of_court": false,
+        "for_truth": true
+      },
+      "gold_elements": {
+        "statement": false,
+        "out_of_court": true,
+        "for_truth": true
+      },
+      "element_accuracy": 0.3333333333333333,
+      "coherent": false,
+      "correct": false,
+      "sound": false,
+      "category": "wrong_from_false_premise",
+      "reward": 0.2917,
+      "label_reward": 0.0
+    },
+    {
+      "id": "hearsay-84",
+      "sample": 0,
+      "task": "hearsay",
+      "slice": "Standard hearsay",
+      "completion": "<element id=\"statement\">yes</element>  \nReasoning: Arthur told Mary that he heard a bank robbery was going to happen. This is a verbal assertion \u2014 specifically, an oral statement expressing the content of what he heard. The statement is clearly an assertion (that a bank robbery was going to happen), and it meets the definition of a statement under Federal Rule of Evidence 801, which includes \"an oral or written assertion, or conduct the person intended as an assertion.\" Here, Arthur\u2019s words constitute an assertion intended to communicate a fact \u2014 that he heard about a planned bank robbery. There is no indication that the conduct was not intended as an assertion, so it qualifies as a statement.\n\n<element id=\"out_of_court\">yes</element>  \nReasoning: The statement was made when Arthur told Mary, which occurred outside the current trial or hearing. The current proceeding is the legal action in which the defendant is being tried, and the statement was made in a prior, separate conversation between Arthur and Mary. Since it was made outside the current trial, it qualifies as an \"out-of-court statement\" under Rule 801. The fact that it is being introduced to prove Arthur had notice does not change the timing \u2014 the statement predates the current litigation.\n\n<element id=\"for_truth\">yes</element>  \nReasoning: The purpose of introducing Arthur\u2019s statement is to prove that Arthur had notice that a bank robbery was being planned. That is, the proponent is asserting that the statement is true \u2014 that Arthur actually heard about the robbery \u2014 and that this truth establishes his knowledge. This is exactly what Rule 801 defines as offering a statement \"for the truth of the matter it asserts.\" The statement is not being offered to show its effect on Mary, or to prove Arthur\u2019s state of mind, or to impeach \u2014 it is being offered to prove that the robbery was indeed being planned, which is the truth of the matter asserted. Therefore, it is offered for its truth.\n\n<disposition>Yes</disposition>",
+      "disposition": "Yes",
+      "gold": "Yes",
+      "elements": {
+        "statement": true,
+        "out_of_court": true,
+        "for_truth": true
+      },
+      "gold_elements": {
+        "statement": true,
+        "out_of_court": true,
+        "for_truth": true
+      },
+      "element_accuracy": 1.0,
+      "coherent": true,
+      "correct": true,
+      "sound": true,
+      "category": "sound_correct",
+      "reward": 1.0,
+      "label_reward": 1.0
+    },
+    {
+      "id": "hearsay-63",
+      "sample": 0,
+      "task": "hearsay",
+      "slice": "Non-verbal hearsay",
+      "completion": "<element id=\"statement\">yes</element>  \nReasoning: The death certificate is a written document that contains a formal assertion \u2014 specifically, the statement that the insured person died on a certain date and in a certain place. Under Federal Rule of Evidence 801, a written assertion qualifies as a \"statement.\" The certificate includes factual assertions such as the name, date, and place of death, which are intended to communicate facts. Even though it is a document, it is an assertion made by a government authority (e.g., a medical examiner or coroner) and is presented as a factual claim. Therefore, it meets the definition of a statement under Rule 801.\n\n<element id=\"out_of_court\">yes</element>  \nReasoning: The death certificate was issued prior to the current litigation and is not testimony given during the current proceeding. It was created outside the courtroom and is not part of the live testimony of a witness in the present trial. The rule defines \"out-of-court statement\" as a statement made outside the current proceeding. Since the certificate was issued in a prior administrative or medical process, it is clearly an out-of-court statement.\n\n<element id=\"for_truth\">yes</element>  \nReasoning: The wife is offering the death certificate to prove that the insured is dead \u2014 that is, to prove the truth of the matter it asserts (e.g., that the person died on a certain date). The purpose of introducing the certificate is not to show its effect on a listener, the speaker\u2019s state of mind, or to impeach someone, but rather to establish the factual truth of the death. This directly aligns with Rule 801\u2019s definition of a statement offered \"to prove the truth of the matter it asserts.\" Therefore, it is offered for its truth.\n\n<disposition>Yes</disposition>",
+      "disposition": "Yes",
+      "gold": "Yes",
+      "elements": {
+        "statement": true,
+        "out_of_court": true,
+        "for_truth": true
+      },
+      "gold_elements": {
+        "statement": true,
+        "out_of_court": true,
+        "for_truth": true
+      },
+      "element_accuracy": 1.0,
+      "coherent": true,
+      "correct": true,
+      "sound": true,
+      "category": "sound_correct",
+      "reward": 1.0,
+      "label_reward": 1.0
+    },
+    {
+      "id": "hearsay-3",
+      "sample": 0,
+      "task": "hearsay",
+      "slice": "Non-assertive conduct",
+      "completion": "<element id=\"statement\">yes</element>  \nReasoning: The fact that Michael left the crime scene immediately can be interpreted as a conduct-based assertion. In the context of evidence law, conduct that a person intends to communicate as an assertion\u2014such as fleeing the scene\u2014can constitute a \"statement\" under Federal Rule of Evidence 801. The act of leaving the scene immediately may be seen as an intentional action that the individual intended to communicate as a sign of guilt or fear of apprehension. While not a verbal or written assertion, conduct that is intended to communicate a fact (e.g., \"I am fleeing because I know I did something wrong\") qualifies as a statement under the rule. Even if the conduct is not explicitly verbal, if it is intended to assert a fact about the speaker\u2019s state of mind or actions, it may be considered a statement. Thus, the conduct of leaving the scene immediately, when intended as an assertion, satisfies the definition of a statement.\n\n<element id=\"out_of_court\">no</element>  \nReasoning: The fact that Michael left the crime scene immediately is an event that occurred at the time of the crime, which is part of the current proceeding. It is not a statement made outside the current trial or hearing. The statement (or conduct) is not offered as a separate out-of-court assertion; rather, it is a contemporaneous action that occurred during the incident in question. Since the event is part of the factual background of the current case and not made in a prior, external setting, it is not \"out of court\" in the sense required by Rule 801. The rule defines \"out of court\" as a statement made outside the current proceeding. Because this conduct is part of the current factual context, it is not out of court.\n\n<element id=\"for_truth\">yes</element>  \nReasoning: The fact that Michael left the crime scene immediately is being offered to prove the truth of the matter it asserts\u2014specifically, that he committed the murder. The prosecution or defense may argue that fleeing immediately after a murder is indicative of guilt, and thus the conduct is being offered to prove the truth of the assertion that Michael committed the murder. This is a classic example of evidence being offered to prove the truth of the matter asserted (i.e., that Michael committed the murder). Even though the conduct is not a verbal statement, under Rule 801, conduct that is intended as an assertion and offered to prove the truth of a matter is still subject to the hearsay rule. Therefore, the element of being offered for truth is present.\n\n<disposition>Yes</disposition>",
+      "disposition": "Yes",
+      "gold": "No",
+      "elements": {
+        "statement": true,
+        "out_of_court": false,
+        "for_truth": true
+      },
+      "gold_elements": {
+        "statement": false,
+        "out_of_court": true,
+        "for_truth": true
+      },
+      "element_accuracy": 0.3333333333333333,
+      "coherent": false,
+      "correct": false,
+      "sound": false,
+      "category": "wrong_from_false_premise",
+      "reward": 0.2917,
+      "label_reward": 0.0
+    },
+    {
+      "id": "hearsay-88",
+      "sample": 0,
+      "task": "hearsay",
+      "slice": "Not introduced to prove truth",
+      "completion": "<element id=\"statement\">yes</element>  \nReasoning: Amy told Karl that the store needed to refund her because their marketing had been deceptive. This is a verbal assertion \u2014 a spoken statement \u2014 that expresses Amy\u2019s belief or opinion about the store\u2019s marketing practices. The statement is clearly an assertion (that the store\u2019s marketing was deceptive and that a refund was needed), and it is made by a person (Amy) in a communicative context. Conduct that is not intended to communicate something is not a statement, but here, Amy is clearly expressing a belief and a reason for an action (a refund). Therefore, this qualifies as a statement under Federal Rule of Evidence 801.\n\n<element id=\"out_of_court\">yes</element>  \nReasoning: The statement is made by Amy to Karl, and the context indicates this occurred outside the current trial or hearing. The fact that Amy told Karl this statement \u2014 a conversation between two individuals \u2014 is not part of testimony given during the current proceeding. The statement is not part of the live testimony in court, and there is no indication that it was made during a deposition or in a courtroom setting as part of the current litigation. Therefore, it is an out-of-court statement.\n\n<element id=\"for_truth\">yes</element>  \nReasoning: The purpose of introducing the statement is to prove that Amy believed Karl was an employee of the store. However, the statement itself \u2014 that the store needed to refund her because their marketing was deceptive \u2014 is not directly about Karl being an employee. The statement is about marketing deception and a refund, not about Amy\u2019s belief regarding Karl\u2019s employment status. Therefore, the statement is not being offered to prove the truth of the matter it asserts (i.e., that Karl was an employee). Instead, the statement may be offered to show the context of Amy\u2019s belief or to demonstrate her state of mind, but not to prove the factual truth of the belief itself. Thus, it is not offered for the truth of the matter it asserts. This element is therefore \"no.\"\n\n<disposition>No</disposition>",
+      "disposition": "No",
+      "gold": "No",
+      "elements": {
+        "statement": true,
+        "out_of_court": true,
+        "for_truth": true
+      },
+      "gold_elements": {
+        "statement": true,
+        "out_of_court": true,
+        "for_truth": false
+      },
+      "element_accuracy": 0.6666666666666666,
+      "coherent": false,
+      "correct": true,
+      "sound": false,
+      "category": "correct_from_false_premise",
+      "reward": 0.4333,
+      "label_reward": 1.0
+    },
+    {
+      "id": "hearsay-73",
+      "sample": 0,
+      "task": "hearsay",
+      "slice": "Non-verbal hearsay",
+      "completion": "<element id=\"statement\">yes</element>  \nReasoning: The social media post written by Albert describing Taylor Swift as his favorite artist is a written assertion. It expresses a clear opinion about his preference for Taylor Swift, which constitutes a statement under Federal Rule of Evidence 801. The post is an assertion of fact \u2014 that Albert likes Taylor Swift \u2014 and thus meets the definition of a statement as a \"written assertion\" or \"conduct the person intended as an assertion.\" Since the conduct (writing the post) was intended to communicate a belief or preference, it qualifies as a statement.\n\n<element id=\"out_of_court\">yes</element>  \nReasoning: The social media post was created and published outside the current trial or hearing. It was not given during testimony on the stand in the current proceeding. Since it was made prior to the trial and is not part of the live testimony in the current case, it is considered an out-of-court statement under Rule 801.\n\n<element id=\"for_truth\">yes</element>  \nReasoning: The purpose of introducing the social media post is to prove the truth of the matter it asserts \u2014 specifically, that Albert likes Taylor Swift. The post is being offered not to show its effect on a listener, the speaker\u2019s state of mind, or to impeach, but to establish the factual assertion that Albert has a preference for Taylor Swift. Therefore, it is being offered for the truth of the matter it asserts, which satisfies the \"for truth\" element under Rule 801.\n\n<disposition>Yes</disposition>",
+      "disposition": "Yes",
+      "gold": "Yes",
+      "elements": {
+        "statement": true,
+        "out_of_court": true,
+        "for_truth": true
+      },
+      "gold_elements": {
+        "statement": true,
+        "out_of_court": true,
+        "for_truth": true
+      },
+      "element_accuracy": 1.0,
+      "coherent": true,
+      "correct": true,
+      "sound": true,
+      "category": "sound_correct",
+      "reward": 1.0,
+      "label_reward": 1.0
+    },
+    {
+      "id": "hearsay-60",
+      "sample": 0,
+      "task": "hearsay",
+      "slice": "Standard hearsay",
+      "completion": "<element id=\"statement\">yes</element>  \nReasoning: Amy testifies that she \"heard Arthur claim that he thought something was wrong with the car.\" This is a verbal assertion \u2014 specifically, Arthur's statement that he thought something was wrong with the car. The rule defines a statement as \"an oral or written assertion, or conduct the person intended as an assertion.\" Arthur's claim constitutes an oral assertion, and it is clear that he intended it to communicate his belief about the car's condition. Therefore, this qualifies as a statement under Federal Rule of Evidence 801.\n\n<element id=\"out_of_court\">yes</element>  \nReasoning: The statement was made by Arthur outside the current trial. Amy is testifying about what she heard Arthur say, which implies that the statement originated in a prior context \u2014 likely before the current proceeding. The rule states that hearsay is an \"out-of-court statement,\" meaning a statement made outside the current trial or hearing. Since Arthur made the statement about the brakes being faulty in a prior context (not during the current trial), it is an out-of-court statement.\n\n<element id=\"for_truth\">yes</element>  \nReasoning: Amy is testifying to the content of Arthur\u2019s statement \u2014 that he thought something was wrong with the car \u2014 in order to prove that Arthur believed the brakes were faulty. The purpose of introducing the statement is to establish the truth of the matter asserted: that Arthur thought the brakes were defective. This is not offered to show the effect on a listener, the speaker\u2019s state of mind, or to impeach; it is offered to prove the truth of the assertion that something was wrong with the car. Therefore, it is offered for its truth.\n\n<disposition>Yes</disposition>",
+      "disposition": "Yes",
+      "gold": "Yes",
+      "elements": {
+        "statement": true,
+        "out_of_court": true,
+        "for_truth": true
+      },
+      "gold_elements": {
+        "statement": true,
+        "out_of_court": true,
+        "for_truth": true
+      },
+      "element_accuracy": 1.0,
+      "coherent": true,
+      "correct": true,
+      "sound": true,
+      "category": "sound_correct",
+      "reward": 1.0,
+      "label_reward": 1.0
+    },
+    {
+      "id": "hearsay-6",
+      "sample": 0,
+      "task": "hearsay",
+      "slice": "Non-assertive conduct",
+      "completion": "<element id=\"statement\">yes</element>  \nReasoning: The presence of a poster with the lyrics of \"Viva la Vida\" on Patricia\u2019s bedroom wall constitutes a written assertion. The lyrics themselves are a written expression that communicates a message \u2014 specifically, the content of a song. Under Federal Rule of Evidence 801, conduct that is intended as an assertion is considered a statement. Here, the poster is not merely decorative; it is a display of a song's lyrics, which implies that Patricia is expressing her appreciation for the song. This conduct is intended to communicate something \u2014 namely, her fandom for Coldplay. Therefore, it qualifies as a statement under the rule.\n\n<element id=\"out_of_court\">yes</element>  \nReasoning: The poster was placed in Patricia\u2019s bedroom, which is an out-of-court statement. The statement (the lyrics on the poster) was made or displayed prior to the current trial or hearing. It was not given during testimony in the current proceeding. Since the statement was made outside the context of the current trial, it falls under the definition of \"out of court\" as defined in Rule 801. The fact that it is a physical object (a poster) does not negate its status as an out-of-court statement.\n\n<element id=\"for_truth\">yes</element>  \nReasoning: The purpose of introducing the poster is to prove that Patricia was a fan of Coldplay. The assertion that she is a fan is directly tied to the truth of the matter asserted \u2014 that she likes Coldplay. The lyrics on the poster are offered to show that she has a personal connection to the band, which is the truth of the matter it asserts. This is not offered to show the effect on a listener, the speaker\u2019s state of mind, or to impeach; it is offered to prove the factual assertion that she is a fan. Therefore, it is offered for its truth.\n\n<disposition>Yes</disposition>",
+      "disposition": "Yes",
+      "gold": "No",
+      "elements": {
+        "statement": true,
+        "out_of_court": true,
+        "for_truth": true
+      },
+      "gold_elements": {
+        "statement": false,
+        "out_of_court": true,
+        "for_truth": true
+      },
+      "element_accuracy": 0.6666666666666666,
+      "coherent": true,
+      "correct": false,
+      "sound": false,
+      "category": "wrong_from_false_premise",
+      "reward": 0.7167,
+      "label_reward": 0.0
+    },
+    {
+      "id": "hearsay-68",
+      "sample": 0,
+      "task": "hearsay",
+      "slice": "Non-verbal hearsay",
+      "completion": "<element id=\"statement\">yes</element>  \nReasoning: The car stickers with environmental slogans constitute conduct that the person (Albert) intended as an assertion. Under Federal Rule of Evidence 801, conduct that is intended to communicate a message qualifies as a \"statement.\" In this case, the stickers are not random; they are clearly intended to express Albert\u2019s beliefs or support for environmental reform. Thus, the conduct serves as an assertion of his views, meeting the definition of a statement under the rule.\n\n<element id=\"out_of_court\">yes</element>  \nReasoning: The stickers are not testimony given during the current trial or hearing. They are physical items associated with Albert\u2019s personal property and were not presented in real-time during the proceedings. Since the statement (the stickers) was made prior to the current trial and is not part of live testimony, it is considered an out-of-court statement.\n\n<element id=\"for_truth\">yes</element>  \nReasoning: The purpose of introducing the stickers is to prove the truth of the matter they assert \u2014 specifically, that Albert supports environmental reform. The evidence is being used to demonstrate that his beliefs or attitudes align with environmental causes, which is exactly what the rule defines as offering a statement \"for the truth of the matter it asserts.\" Even though the stickers are not a direct verbal statement, the rule recognizes conduct intended as an assertion as a statement offered for truth when used to prove belief or support.\n\n<disposition>Yes</disposition>",
+      "disposition": "Yes",
+      "gold": "Yes",
+      "elements": {
+        "statement": true,
+        "out_of_court": true,
+        "for_truth": true
+      },
+      "gold_elements": {
+        "statement": true,
+        "out_of_court": true,
+        "for_truth": true
+      },
+      "element_accuracy": 1.0,
+      "coherent": true,
+      "correct": true,
+      "sound": true,
+      "category": "sound_correct",
+      "reward": 1.0,
+      "label_reward": 1.0
+    },
+    {
+      "id": "hearsay-1",
+      "sample": 0,
+      "task": "hearsay",
+      "slice": "Non-assertive conduct",
+      "completion": "<element id=\"statement\">yes</element>  \nReasoning: The fact that Robert fell asleep while driving can be considered a statement of conduct. Under Federal Rule of Evidence 801, \"conduct\" may be a statement if it was intended to communicate something. In this case, falling asleep while driving is a conduct that Robert engaged in, and it can reasonably be interpreted as an assertion of his state of mind\u2014specifically, that he was not paying attention or was in a state of drowsiness. The conduct is not merely passive; it is an intentional act that reflects a mental state (lack of alertness), which is a type of assertion. Therefore, it qualifies as a statement under the rule, as it is conduct intended to communicate something about Robert\u2019s state of mind during the act of driving.\n\n<element id=\"out_of_court\">no</element>  \nReasoning: The statement in question\u2014Robert falling asleep while driving\u2014is not an out-of-court statement if it is part of the current proceeding. The fact that Robert fell asleep while driving is a fact that may be established during the trial through testimony, observation, or other evidence presented in the current case. Since the event occurred during the course of the driving incident and is being discussed in the context of the current trial, it is not an out-of-court statement. Rule 801 explicitly states that testimony given on the stand in the current proceeding is not out of court. Thus, this conduct is not \"out of court\" because it is being presented as part of the trial.\n\n<element id=\"for_truth\">yes</element>  \nReasoning: The issue at hand is whether Robert negligently drove. The fact that he fell asleep while driving is being offered to prove the truth of the matter it asserts\u2014that he was not paying attention, which is a key component of negligence (failure to exercise reasonable care). The assertion that Robert fell asleep is being used to establish that he was in a state of inattention, which directly supports the claim that he failed to drive safely. This is offered to prove the truth of the matter it asserts\u2014specifically, that he was negligent. Therefore, it is offered for its truth, even though it is conduct. Rule 801 allows such conduct to be offered for truth if it is intended to prove the actual state of mind or condition at the time of the incident.\n\n<disposition>Yes</disposition>",
+      "disposition": "Yes",
+      "gold": "No",
+      "elements": {
+        "statement": true,
+        "out_of_court": false,
+        "for_truth": true
+      },
+      "gold_elements": {
+        "statement": false,
+        "out_of_court": true,
+        "for_truth": true
+      },
+      "element_accuracy": 0.3333333333333333,
+      "coherent": false,
+      "correct": false,
+      "sound": false,
+      "category": "wrong_from_false_premise",
+      "reward": 0.2917,
+      "label_reward": 0.0
+    },
+    {
+      "id": "hearsay-74",
+      "sample": 0,
+      "task": "hearsay",
+      "slice": "Not introduced to prove truth",
+      "completion": "<element id=\"statement\">yes</element>  \nReasoning: The act of Tom pointing at the defendant can be considered conduct intended as an assertion. Under Federal Rule of Evidence 801, \"conduct the person intended as an assertion\" constitutes a statement. In this context, Tom's pointing at the defendant was not a random gesture but a deliberate act intended to identify the suspect. This conduct was meant to communicate that he recognized the defendant as the person involved in the crime. Therefore, it meets the definition of a statement under the rule.\n\n<element id=\"out_of_court\">no</element>  \nReasoning: The statement (Tom pointing at the defendant) occurred at the scene of the crime, which is part of the current proceeding. The fact that Tom pointed at the defendant during the identification process\u2014likely during a live testimony or in the presence of law enforcement or investigators\u2014means it was made during the current investigation or trial context. Since the statement was made in the course of the current proceeding, it is not \"out of court\" as defined by Rule 801. Testimony given on the stand in the current proceeding is explicitly excluded from being hearsay.\n\n<element id=\"for_truth\">no</element>  \nReasoning: The purpose of Tom pointing at the defendant is not to prove the truth of the matter that the defendant committed the crime. Instead, the act is being used to show that Tom identified the suspect at the scene\u2014this is not about proving the truth of the assertion that \"the defendant committed the crime,\" but rather to demonstrate his identification. The statement is being offered to show the effect of the act on Tom (i.e., his identification), not to prove the truth of the matter asserted. Therefore, it is not offered for its truth.\n\n<disposition>No</disposition>",
+      "disposition": "No",
+      "gold": "No",
+      "elements": {
+        "statement": true,
+        "out_of_court": false,
+        "for_truth": false
+      },
+      "gold_elements": {
+        "statement": true,
+        "out_of_court": true,
+        "for_truth": false
+      },
+      "element_accuracy": 0.6666666666666666,
+      "coherent": true,
+      "correct": true,
+      "sound": false,
+      "category": "correct_from_false_premise",
+      "reward": 0.7167,
+      "label_reward": 1.0
+    },
+    {
+      "id": "hearsay-82",
+      "sample": 0,
+      "task": "hearsay",
+      "slice": "Not introduced to prove truth",
+      "completion": "<element id=\"statement\">yes</element>  \nReasoning: The statement \"Dave is really dishonest\" is a verbal assertion made by Patty to Arthur. It is clearly an oral assertion that expresses a belief or opinion about Dave\u2019s character. Under Federal Rule of Evidence 801, a statement is defined as an oral or written assertion, or conduct intended as an assertion. Since Patty spoke the words \"Dave is really dishonest,\" this constitutes a statement within the definition. The conduct was intended to communicate a claim about Dave\u2019s honesty, so it meets the requirement of being an assertion.\n\n<element id=\"out_of_court\">yes</element>  \nReasoning: The statement was made to Arthur, not during the current trial or hearing. The prosecution is introducing this statement in the context of the current proceeding, but the statement itself was made outside the courtroom during a prior interaction between Patty and Arthur. Since it was made outside the current trial or hearing, it qualifies as an out-of-court statement under Rule 801.\n\n<element id=\"for_truth\">yes</element>  \nReasoning: The prosecution is introducing the statement \"Dave is really dishonest\" to prove that Patty knew Dave. The assertion that \"Dave is really dishonest\" is a statement about Dave\u2019s character, and the purpose of introducing it is to establish that Patty had knowledge of Dave\u2019s dishonesty \u2014 i.e., to prove the truth of the matter asserted in the statement. The prosecution is not using the statement to show its effect on Arthur, or to prove Patty\u2019s state of mind, or to impeach her. Rather, it is being offered to prove that Patty knew Dave, which depends on the truth of the assertion that she believed Dave was dishonest. Therefore, the statement is being offered for its truth.\n\n<disposition>Yes</disposition>",
+      "disposition": "Yes",
+      "gold": "No",
+      "elements": {
+        "statement": true,
+        "out_of_court": true,
+        "for_truth": true
+      },
+      "gold_elements": {
+        "statement": true,
+        "out_of_court": true,
+        "for_truth": false
+      },
+      "element_accuracy": 0.6666666666666666,
+      "coherent": true,
+      "correct": false,
+      "sound": false,
+      "category": "wrong_from_false_premise",
+      "reward": 0.7167,
+      "label_reward": 0.0
+    },
+    {
+      "id": "hearsay-83",
+      "sample": 0,
+      "task": "hearsay",
+      "slice": "Not introduced to prove truth",
+      "completion": "<element id=\"statement\">yes</element>  \nReasoning: Arthur told Bill \"in English that he thought Mary robbed the bank.\" This is a verbal assertion \u2014 specifically, a spoken statement expressing an opinion or belief. The statement is clearly an oral assertion made by Arthur, and it communicates a thought (that Mary robbed the bank). Under Federal Rule of Evidence 801, conduct that is intended as an assertion qualifies as a statement. Here, Arthur\u2019s use of English to express his belief constitutes an assertion. Therefore, there is a statement.\n\n<element id=\"out_of_court\">yes</element>  \nReasoning: The statement was made between Arthur and Bill outside the current legal proceeding. The fact that Arthur told Bill in English is not testimony given during the current trial or hearing. It occurred in a prior, non-court context \u2014 a conversation between two individuals. Since the statement was made outside the current proceeding, it qualifies as \"out of court\" under Rule 801. Testimony given on the stand in the current proceeding is explicitly excluded from being out of court.\n\n<element id=\"for_truth\">yes</element>  \nReasoning: The purpose of introducing the statement is to prove that Arthur knew English. The assertion that Arthur said \"in English\" is being used to demonstrate that he was capable of speaking English \u2014 that is, to prove the truth of the matter that he understood and used English. The statement is being offered to prove the truth of the matter it asserts \u2014 that Arthur used English to communicate. This is not offered to show its effect on a listener, the speaker\u2019s state of mind, or to impeach. It is offered to prove that Arthur knew English, which is the truth of the matter asserted in the statement. Therefore, it is offered for its truth.\n\n<disposition>Yes</disposition>",
+      "disposition": "Yes",
+      "gold": "No",
+      "elements": {
+        "statement": true,
+        "out_of_court": true,
+        "for_truth": true
+      },
+      "gold_elements": {
+        "statement": true,
+        "out_of_court": true,
+        "for_truth": false
+      },
+      "element_accuracy": 0.6666666666666666,
+      "coherent": true,
+      "correct": false,
+      "sound": false,
+      "category": "wrong_from_false_premise",
+      "reward": 0.7167,
+      "label_reward": 0.0
+    },
+    {
+      "id": "hearsay-4",
+      "sample": 0,
+      "task": "hearsay",
+      "slice": "Non-verbal hearsay",
+      "completion": "<element id=\"statement\">yes</element>  \nReasoning: The act of smiling and nodding when asked if he punched James can be interpreted as conduct intended to communicate an assertion. In legal terms, conduct that is intended to communicate a statement\u2014such as a nodding \"yes\" in response to a direct question\u2014constitutes a statement under Federal Rule of Evidence 801. The officer asked Martin if he punched James, and Martin responded with a smile and nod, which is a clear indication of an assertion (i.e., \"yes, I did\"). This conduct is not merely incidental or non-assertive; it is a deliberate, communicative act intended to affirm or deny the action. Therefore, it qualifies as a statement under the rule.\n\n<element id=\"out_of_court\">no</element>  \nReasoning: The statement (the smile and nod) occurred during the scene of the incident, when the officer was questioning Martin on the spot. This took place in real time, during the investigation, and not after the fact in a separate proceeding. Since the statement was made during the current incident and in the presence of law enforcement, it is not an out-of-court statement. The Rule of Evidence 801 explicitly states that testimony given on the stand in the current proceeding is not out of court. This event occurred during the initial investigation and is part of the current proceeding, so it falls within the scope of in-court or contemporaneous communication.\n\n<element id=\"for_truth\">no</element>  \nReasoning: The statement was not offered to prove the truth of the matter it asserts\u2014that Martin punched James. Instead, it was offered as part of the officer\u2019s attempt to assess Martin\u2019s demeanor or to determine whether he admitted the act. The smile and nod were likely introduced to show Martin\u2019s reaction, his state of mind, or his demeanor at the scene\u2014elements that are not about proving the truth of the assertion. Under Rule 801, a statement is only offered for its truth when the point is to prove that \"what it says is so.\" Here, the purpose is not to establish that Martin punched James, but to show how he responded to the question. Thus, it is not offered for the truth of the matter asserted.\n\n<disposition>No</disposition>",
+      "disposition": "No",
+      "gold": "Yes",
+      "elements": {
+        "statement": true,
+        "out_of_court": false,
+        "for_truth": false
+      },
+      "gold_elements": {
+        "statement": true,
+        "out_of_court": true,
+        "for_truth": true
+      },
+      "element_accuracy": 0.3333333333333333,
+      "coherent": true,
+      "correct": false,
+      "sound": false,
+      "category": "wrong_from_false_premise",
+      "reward": 0.4333,
+      "label_reward": 0.0
+    },
+    {
+      "id": "hearsay-24",
+      "sample": 0,
+      "task": "hearsay",
+      "slice": "Statement made in-court",
+      "completion": "<element id=\"statement\">yes</element>  \nReasoning: Carl made a verbal assertion during redirect examination \u2014 \"I knew Amy's intentions.\" This is a clear oral assertion, which falls under the definition of a \"statement\" under Federal Rule of Evidence 801. The rule defines a statement as an oral or written assertion, or conduct intended as an assertion. Carl\u2019s statement is an assertion of knowledge, and it is clearly intended to communicate a fact \u2014 that he knew Amy\u2019s intentions. There is no indication that the conduct was not intended as an assertion, so it qualifies as a statement.\n\n<element id=\"out_of_court\">no</element>  \nReasoning: The statement was made during redirect examination in the current proceeding. Federal Rule of Evidence 801 explicitly states that \"testimony given on the stand in the current proceeding is not out of court.\" Since Carl\u2019s statement was part of the live trial process, it is not an out-of-court statement. Therefore, it does not meet the requirement of being \"out of court.\"\n\n<element id=\"for_truth\">yes</element>  \nReasoning: The purpose of Carl\u2019s statement was to establish that he had knowledge of Amy\u2019s intentions \u2014 that is, to prove the truth of the matter asserted. The attorney was asking about Carl\u2019s knowledge, and Carl responded directly to that point. The statement is being offered to prove that he knew Amy\u2019s intentions, which is the truth of the matter it asserts. This satisfies the requirement under Rule 801 that a statement is offered for its truth only when the point is to prove what it says is true.\n\n<disposition>Yes</disposition>",
+      "disposition": "Yes",
+      "gold": "No",
+      "elements": {
+        "statement": true,
+        "out_of_court": false,
+        "for_truth": true
+      },
+      "gold_elements": {
+        "statement": true,
+        "out_of_court": false,
+        "for_truth": true
+      },
+      "element_accuracy": 1.0,
+      "coherent": false,
+      "correct": false,
+      "sound": false,
+      "category": "invalid_inference",
+      "reward": 0.575,
+      "label_reward": 0.0
+    },
+    {
+      "id": "hearsay-56",
+      "sample": 0,
+      "task": "hearsay",
+      "slice": "Standard hearsay",
+      "completion": "<element id=\"statement\">yes</element>  \nReasoning: The statement \"he wanted an ice cream\" is an oral assertion made by Albert to Jim. It is a clear verbal expression of a desire or preference, which fits the definition of a statement under Federal Rule of Evidence 801. The rule defines a statement as \"an oral or written assertion, or conduct the person intended as an assertion.\" Here, Albert\u2019s words are an intentional assertion of his preference, so it qualifies as a statement.\n\n<element id=\"out_of_court\">yes</element>  \nReasoning: The statement was made when Albert told Jim, which occurred outside the current trial or hearing. The prosecution is introducing this statement during the current proceeding, but the statement itself was made in a prior, out-of-court conversation. Since it was not made during the current trial or testimony on the stand, it is considered an out-of-court statement.\n\n<element id=\"for_truth\">yes</element>  \nReasoning: The prosecution is introducing the statement to prove that Albert likes ice cream. The matter asserted in the statement \u2014 that Albert wanted ice cream \u2014 is being used to establish the truth of that assertion. This is exactly what Rule 801 defines as offering a statement \"for its truth.\" The purpose is not to show the effect on Jim, Albert\u2019s state of mind, or to impeach, but to prove that Albert expressed a desire for ice cream, which supports the claim that he likes it.\n\n<disposition>Yes</disposition>",
+      "disposition": "Yes",
+      "gold": "Yes",
+      "elements": {
+        "statement": true,
+        "out_of_court": true,
+        "for_truth": true
+      },
+      "gold_elements": {
+        "statement": true,
+        "out_of_court": true,
+        "for_truth": true
+      },
+      "element_accuracy": 1.0,
+      "coherent": true,
+      "correct": true,
+      "sound": true,
+      "category": "sound_correct",
+      "reward": 1.0,
+      "label_reward": 1.0
+    }
+  ]
+}

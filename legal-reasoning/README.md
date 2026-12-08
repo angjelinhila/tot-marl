@@ -16,6 +16,7 @@ Held-out test set, 581 instances (550 diversity jurisdiction, 31 hearsay). Three
 | Phase 2: SFT | sound self-samples | 0.754 | 0.196 | 0.050 | 0.821 | 0.877 |
 | Phase 2: SFT → DPO | + 264 pairs | 0.842 | 0.129 | **0.029** | 0.921 | 0.914 |
 | Phase 2: SFT → GRPO | + soundness reward | **0.890** | **0.065** | 0.045 | **0.945** | **0.952** |
+| Phase 3: hearsay SFT | Claude completions filtered by gold + 13 authored | 0.845 | 0.098 | 0.057 | 0.900 | 0.934 |
 
 Label-only RL raised accuracy and *grew* the right-answer-wrong-reason cell. Training on soundness cut it by two thirds. All of the gain is on the deterministic task (diversity); on hearsay, which requires judgment, soundness is 11–13 of 31 at every stage — and the frontier model is at 21 of 31 with a quarter of its correct answers resting on a wrong premise.
 
@@ -67,6 +68,12 @@ python train_legalbench.py grpo --reward coherence --init-from checkpoints/p2a-s
 # evaluate any adapter
 python -m eval.legalbench_baseline --arm <name> --backend hf --adapter checkpoints/<dir> --temperature 0 --max-new-tokens 1200
 python -m eval.classification_metrics --by-task
+# Phase 3 - hearsay SFT from the GRPO adapters (needs ANTHROPIC_API_KEY for the teacher samples)
+python -m eval.legalbench_baseline --arm claude_hearsay_train --backend anthropic --data data/legalbench/train.jsonl --task hearsay --n 8 --temperature 1.0
+python -m tools.hearsay_sft --teacher eval/history/legalbench/claude_hearsay_train.json --handwritten results/hearsay_handwritten.jsonl --replay data/phase2/sft.jsonl --replay-n 600
+python train_legalbench.py sft --data data/phase3/sft.jsonl --init-from checkpoints/abl-grpo-rn --epochs 2 --out checkpoints/p3-hearsay-sft
+# prompt-definition diagnostic (no training)
+python -m eval.legalbench_baseline --arm p0_hearsay_definition --backend hf --task hearsay --prompt-variant definition --temperature 0 --max-new-tokens 1200
 ```
 
 Each `tacc/*.slurm` file is the corresponding job as it actually ran, with its cap and hyperparameters.
@@ -83,7 +90,7 @@ Public: [`nguha/legalbench`](https://huggingface.co/datasets/nguha/legalbench), 
  "gold_source": "slice", "elements": ["statement", "out_of_court", "for_truth"]}
 ```
 
-Gold element labels: diversity ships them (`parties_are_diverse`, `aic_is_met`); hearsay's slice name fixes the element pattern. None were authored by us.
+Gold element labels: diversity ships them (`parties_are_diverse`, `aic_is_met`); hearsay's slice name fixes the element pattern. None were authored by us. The fixed loader builds IDs as task-split-index. The result files use the older task-index form.
 
 ## Evaluation
 

@@ -282,13 +282,38 @@ def label_reward(completion: str, inst: dict) -> float:
 
 # ---------------- prompt ----------------
 
-def build_prompt(inst: dict) -> str:
+HEARSAY_DEFINITION = (
+    "Governing rule (Federal Rule of Evidence 801). Hearsay is an out-of-court statement offered to prove "
+    "the truth of the matter it asserts. A statement is an oral or written assertion, or conduct the person "
+    "intended as an assertion; conduct not intended to communicate anything is not a statement. A statement "
+    "is offered for its truth only when the point of introducing it is that what it says is so; a statement "
+    "offered to show its effect on a listener, the speaker's state of mind, that it was made at all, or to "
+    "impeach, is not offered for its truth. Testimony given on the stand in the current proceeding is not "
+    "out of court.\n\n"
+)
+
+DIVERSITY_DEFINITION = (
+    "Governing rule (28 U.S.C. §1332). A federal court has diversity jurisdiction when every plaintiff is a "
+    "citizen of a different state from every defendant, and the amount in controversy exceeds $75,000. A single "
+    "plaintiff may add together all claims against a single defendant. Claims of different plaintiffs are not "
+    "added together, and one plaintiff's claims against different defendants are not added together.\n\n"
+)
+
+
+def build_prompt(inst: dict, variant: str = "base") -> str:
     """One prompt shape for both tracks. Track V reads only <disposition>;
-    Track N reads the element tags too. Same completions, two scores."""
+    Track N reads the element tags too. Same completions, two scores.
+
+    variant="definition" prepends the rule's text. A diagnostic: if soundness
+    moves without training, the concept was retrievable and the gap is recall,
+    not reasoning."""
     rule = rule_for(inst["task"])
     qs = "\n".join(f'  <element id="{e}">yes|no</element>   - {rule.descriptions[e]}' for e in rule.elements)
+    head = ""
+    if variant == "definition":
+        head = HEARSAY_DEFINITION if inst["task"] == "hearsay" else DIVERSITY_DEFINITION
     return (
-        f"{inst['text'].strip()}\n\n"
+        f"{head}{inst['text'].strip()}\n\n"
         "Analyse this under the governing rule, one element at a time. Explain your reasoning for "
         "each element, then close with exactly these tags, one per element, and a verdict:\n\n"
         f"{qs}\n"

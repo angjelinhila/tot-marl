@@ -1,2 +1,6 @@
 multi-agent/.env
 .env
+.DS_Store
+__pycache__/
+legal-reasoning/data/
+legal-reasoning/eval/history/

@@ -55,7 +55,7 @@ def to_instance(row: dict) -> dict | None:
     if gold is None:
         return None
     return {
-        "id": f"{row['task']}-{row.get('index', '')}",
+        "id": f"{row['task']}-{row['orig_split']}-{row.get('index', '')}",   # split in the id: LegalBench's train and test both start at index 0
         "task": row["task"],
         "rule": rule.task,
         "orig_split": row["orig_split"],
