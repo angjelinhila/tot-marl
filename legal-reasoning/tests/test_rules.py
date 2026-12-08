@@ -1,7 +1,7 @@
 """Fixed-rule element checker. No network. Synthetic rows mirror the LegalBench shape."""
 import pytest
 
-from tot_marl.policy.rules import (THRESHOLD, label_reward, parse_diversity, parse_elements,
+from legal_reasoning.policy.rules import (THRESHOLD, label_reward, parse_diversity, parse_elements,
                                    parse_disposition, rule_for, score)
 from tools.legalbench_loader import to_instance
 
@@ -119,7 +119,7 @@ def test_loader_instance_carries_gold_elements_and_questions():
 
 
 def test_prompt_lists_every_element_and_withholds_the_answer():
-    from tot_marl.policy.rules import build_prompt
+    from legal_reasoning.policy.rules import build_prompt
     inst = to_instance({"task": "hearsay", "index": "1", "orig_split": "test",
                         "text": "Evidence that Alex told his brother he likes soccer.", "answer": "Yes",
                         "slice": "Standard hearsay"})
@@ -153,7 +153,7 @@ def test_loader_records_gold_provenance():
 def test_scorer_accepts_anthropic_content_block_lists():
     # The exact shape that crashed the first live run (2026-11-16):
     # langchain_anthropic returns .content as a list of blocks, not a string.
-    from tot_marl.policy.rules import as_text
+    from legal_reasoning.policy.rules import as_text
     blocks = [{"type": "text", "text": '<element id="statement">yes</element><element id="out_of_court">yes</element>'},
               {"type": "text", "text": '<element id="for_truth">yes</element><disposition>Yes</disposition>'}]
     assert "disposition" in as_text(blocks)
@@ -162,7 +162,7 @@ def test_scorer_accepts_anthropic_content_block_lists():
 
 
 def test_as_text_handles_all_shapes():
-    from tot_marl.policy.rules import as_text
+    from legal_reasoning.policy.rules import as_text
 
     class B:
         text = "obj"

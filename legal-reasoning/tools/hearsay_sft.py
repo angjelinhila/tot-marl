@@ -22,7 +22,7 @@ import random
 from collections import Counter
 from pathlib import Path
 
-from tot_marl.policy.rules import build_prompt, score
+from legal_reasoning.policy.rules import build_prompt, score
 
 
 def load_jsonl(p: str) -> list[dict]:

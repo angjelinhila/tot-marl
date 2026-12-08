@@ -37,7 +37,7 @@ import random
 from collections import Counter
 from pathlib import Path
 
-from tot_marl.policy.rules import build_prompt
+from legal_reasoning.policy.rules import build_prompt
 
 
 def load_arm(path: str) -> list[dict]:

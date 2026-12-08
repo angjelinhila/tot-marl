@@ -3,7 +3,7 @@
     python -m tools.legalbench_loader --tasks hearsay diversity_1 diversity_2 --out data/legalbench
     python -m tools.legalbench_loader --tasks hearsay --inspect     # print fields and 2 rows, no write
 
-Pools the chosen tasks, derives gold element labels with tot_marl.policy.rules,
+Pools the chosen tasks, derives gold element labels with legal_reasoning.policy.rules,
 and writes a JSONL per split. LegalBench ships a handful of train rows per task;
 its authors invite resplitting, so --train-frac resplits the pool (default 0.7)
 with a fixed seed. The original split is kept in `orig_split` so you can still
@@ -26,7 +26,7 @@ import random
 from collections import Counter
 from pathlib import Path
 
-from tot_marl.policy.rules import rule_for
+from legal_reasoning.policy.rules import rule_for
 
 RULE_APPLICATION_TASKS = ["hearsay", "diversity_1", "diversity_2", "diversity_3",
                           "diversity_4", "diversity_5", "diversity_6"]

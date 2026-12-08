@@ -34,7 +34,7 @@ legal-reasoning-pipeline/
 ├── requirements.txt               core deps - laptop, all tests
 ├── requirements-train.txt         GPU deps - training only
 ├── .env.example                   copy to .env, add ANTHROPIC_API_KEY
-├── tot_marl/
+├── legal_reasoning/
 │   ├── llm.py                     minimal Anthropic client (zero-shot arm only)
 │   └── policy/rules.py            THE CORE: fixed rules, gold-element derivation, scoring, rewards, prompt
 ├── tools/
@@ -50,7 +50,7 @@ legal-reasoning-pipeline/
 
 ### What each file does
 
-**`tot_marl/policy/rules.py`** — everything that defines the task.
+**`legal_reasoning/policy/rules.py`** — everything that defines the task.
 - `HEARSAY`, `DIVERSITY`: each `Rule` holds the ordered element ids, the question
   for each element, `entail(elements) -> "Yes"|"No"` (the fixed Boolean rule),
   and `gold_elements(instance) -> {element: bool}`.

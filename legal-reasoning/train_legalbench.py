@@ -20,7 +20,7 @@ Every stage trains the SAME LoRA adapters (rank 16, attention + MLP). --init-fro
 loads an earlier stage's adapters and keeps training them, so the final
 checkpoint is one adapter set that has seen every signal in sequence.
 
-Rewards are computed by tot_marl.policy.rules from the dataset's gold labels.
+Rewards are computed by legal_reasoning.policy.rules from the dataset's gold labels.
 No API calls occur during training.
 
 Requires torch, transformers, trl, peft, datasets (requirements-train.txt).
@@ -34,7 +34,7 @@ import argparse
 import json
 from pathlib import Path
 
-from tot_marl.policy.rules import as_text, build_prompt, label_reward, score
+from legal_reasoning.policy.rules import as_text, build_prompt, label_reward, score
 
 SYSTEM = ("You are a careful law student applying a fixed legal rule to a fact pattern. "
           "Work element by element. Your final verdict must follow from your element answers.")

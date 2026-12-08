@@ -25,7 +25,7 @@ import json
 from collections import Counter, defaultdict
 from pathlib import Path
 
-from tot_marl.policy.rules import as_text, build_prompt, label_reward, score
+from legal_reasoning.policy.rules import as_text, build_prompt, label_reward, score
 
 OUT_DIR = Path("eval/history/legalbench")
 _partial_path = None     # set by main(); gen_many checkpoints raw completions here every 20 batches
@@ -44,7 +44,7 @@ def load(path: str, limit: int | None, official_only: bool) -> list[dict]:
 
 def gen_anthropic(prompt: str) -> str:
     from langchain_core.messages import HumanMessage, SystemMessage
-    from tot_marl.llm import get_llm
+    from legal_reasoning.llm import get_llm
     resp = get_llm().invoke([SystemMessage(content=SYSTEM), HumanMessage(content=prompt)])
     return as_text(resp.content)
 

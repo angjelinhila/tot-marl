@@ -23,7 +23,7 @@ Label-only RL raised accuracy and *grew* the right-answer-wrong-reason cell. Tra
 ## What's here
 
 ```
-tot_marl/policy/rules.py        the task: both rules as element lists, gold derivation, scoring, both rewards, the prompt
+legal_reasoning/policy/rules.py        the task: both rules as element lists, gold derivation, scoring, both rewards, the prompt
 tools/legalbench_loader.py      HuggingFace nguha/legalbench -> data/legalbench/{train,test}.jsonl
 tools/build_pairs.py            sampled completions -> SFT targets + DPO pairs (the pair policy is documented in the file)
 eval/legalbench_baseline.py     score any model (API, local HF, or a dump) on both tracks; per-slice; per-element
